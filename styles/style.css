@@ -196,6 +196,35 @@ code {
   }
 }
 
+/* ---------------- MCP callout (home page contact section) ---------------- */
+
+.mcp-callout {
+  margin-top: 48px;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  text-align: left;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mcp-label {
+  margin: 0 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.mcp-body {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
 /* ---------------- reference list (end of blog posts) ---------------- */
 
 .ref {
