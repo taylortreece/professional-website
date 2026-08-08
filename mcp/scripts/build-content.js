@@ -8,8 +8,12 @@
  * Run from the site root:  node mcp/scripts/build-content.js
  */
 
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+// ESM has no __dirname, so derive it from this module's own URL
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // site root, assuming this file lives at <root>/mcp/scripts/
 const ROOT = path.resolve(__dirname, "..", "..");
