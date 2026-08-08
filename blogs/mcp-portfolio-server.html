@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding an MCP Server to Your Portfolio Site | Taylor Treece</title>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta name="description" content="A build log from Taylor Treece: shipping a stateless MCP server on Cloudflare Workers against the 2026-07-28 spec, and the five things that cost an evening.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adding an MCP Server to Your Portfolio Site">
+<meta property="og:description" content="Deprecated templates, a peer dependency conflict, a 405 on GET, a TLS handshake failure, and a dev tool that silently swallows the request. Five findings from one evening.">
+<meta property="og:url" content="https://taylortreece.dev/blogs/mcp-portfolio-server">
+<meta property="og:image" content="https://taylortreece.dev/images/blog-images/all-about-me.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adding an MCP Server to Your Portfolio Site">
+<meta name="twitter:description" content="Deprecated templates, a peer dependency conflict, a 405 on GET, a TLS handshake failure, and a dev tool that silently swallows the request. Five findings from one evening.">
+<meta name="twitter:image" content="https://taylortreece.dev/images/blog-images/all-about-me.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+</head>
+<body>
+
+<div class="gridpaper" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a href="/#overview" class="mark" aria-label="Taylor Treece, home">
+    <img src="../images/logo.png" alt="Taylor Treece" class="mark-logo">
+  </a>
+  <nav class="sheet-nav" id="primary-nav" aria-label="Primary">
+    <a href="../index.html#overview"><span class="sheet-no">U1</span>Overview</a>
+    <a href="../index.html#notes"><span class="sheet-no">U2</span>About</a>
+    <a href="../index.html#log"><span class="sheet-no">U3</span>Log</a>
+    <a href="../index.html#legend"><span class="sheet-no">U4</span>Legend</a>
+    <a href="../index.html#contact"><span class="sheet-no">U5</span>Contact</a>
+    <a href="/blogs/" style="color:var(--paper)"><span class="sheet-no">J1</span>Blog</a>
+  </nav>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- B-06 ENTRY -->
+  <section class="sheet sheet-overview no-via">
+    <p class="eyebrow">SHEET B-06 &nbsp;/&nbsp; FIELD NOTES &nbsp;/&nbsp; ENTRY 05</p>
+    <div class="sheet-prose">
+    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">Adding an MCP Server to Your Portfolio Site</h1>
+    <p class="role-line">Field Notes | Build Log</p>
+
+    <figure class="post-hero">
+      <img src="/images/blog-images/all-about-me.jpeg" alt="Illustration accompanying the post">
+    </figure>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+  <section class="sheet no-via">
+    <div class="sheet-prose">
+    <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
+      <p class="drop-cap">Backed by unpopular demand, there is now an MCP server running against this site. Point an agent at it and ask what I have built, what I have written about scoping, or what I think about identity in a hybrid environment, and it will answer out of my own posts and work history. Amaze!</p>
+
+      <p>The server itself is straightforward: three read-only tools reading a <code>content.json</code> generated from the blog posts at build time. What took the evening was five separate things going wrong, none of which appear in any tutorial, because the spec they relate to shipped eleven days ago. This is that list. <i>insert Law &amp; Order <b>bum bum</b></i>.</p>
+
+      <p>Setup, for context: GitHub Pages serves this site, which is static, so an MCP server has to live somewhere with compute. Cloudflare Workers, free tier. No authentication, because everything it serves is already public. Putting OAuth in front of a copy of public HTML is architecture theater (and I'm not talking about set design.)</p>
+
+      <h2 class="post-subhead">0. The shape of it</h2>
+
+      <p>Before the list of things that went sideways, here is the build itself. It is short enough that the problems really are most of the story.</p>
+
+      <p><b>The content pipeline.</b> This is the design decision worth stealing. Rather than having the Worker scrape my HTML at request time, or maintaining a second copy of my bio by hand, a build script walks the blog files, pulls the title out of the <code>h1</code>, the outline out of the section headers, and the body text out of the article paragraphs. It merges that with a block of roles and projects maintained at the top of the script, and writes <code>content.json</code> to the site root.</p>
+
+      <p>GitHub Pages then serves that file like any other static asset. The Worker fetches it once and caches it for the life of the isolate. One source of truth, nothing to keep in sync, and if the Worker disappears the site is completely unaffected. It also means the Worker holds no data of its own, which is the thing that makes the whole design boring in the good way.</p>
+
+      <p><b>Layout.</b> The project lives in an <code>mcp/</code> folder inside the same repo. Pages ignores it, so nothing about the static site changes:</p>
+
+      <div class="code-block"><pre><code>professional-website/
+  index.html
+  blogs/
+  content.json          generated, committed, served by Pages
+  mcp/
+    package.json
+    wrangler.jsonc
+    src/
+      index.js          routing, two lanes
+      tools.js          tool definitions, shared by both
+    scripts/
+      build-content.js</code></pre></div>
+
+      <p><b>The Worker config</b> is four lines that matter. Name, entry point, a compatibility date, and <code>nodejs_compat</code>, which the SDK needs:</p>
+
+      <div class="code-block"><pre><code>{
+  "name": "info",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"]
+}</code></pre></div>
+
+      <p><b>Tools.</b> Three, all read-only: search the writing, get the work history, get the detail on a specific project. Each one is a task rather than a route, which matters more than it sounds. If a common question takes an agent four calls in a fixed order to answer, that sequence should have been one tool with a name that says what it does.</p>
+
+      <p>The descriptions are the actual interface. An agent cannot walk over and ask a coworker what a field means, so the description and the response shape are all it has:</p>
+
+      <div class="code-block"><pre><code>server.registerTool(
+  "search_writing",
+  {
+    description:
+      "Search Taylor Treece's technical writing by keyword or topic. " +
+      "Returns matching posts with title, URL, section outline, and a " +
+      "relevant excerpt. Use this for questions about his opinions, " +
+      "technical approach, or how he thinks about a problem.",
+    inputSchema: {
+      query: z.string().describe("Keyword or topic, e.g. 'MCP identity'"),
+      full_text: z.boolean().optional()
+        .describe("Return the whole post instead of an excerpt."),
+    },
+  },
+  async ({ query, full_text = false }) =&gt; { /* ... */ }
+);</code></pre></div>
+
+      <p>Those definitions live in <code>tools.js</code> and export a single <code>registerTools(server)</code> function. Both lanes call it. More on why that matters in item 5.</p>
+
+      <p><b>Auth.</b> None, for the reason above. Worth being explicit that this is what makes the rest of the build small: no OAuth flow, no token exchange, no resource indicators, no identity provider to integrate. A server that writes anything, or reads anything private, is a different project entirely, and most of the specification's complexity lives in that other project. Know which one you are building before you start.</p>
+
+      <p><b>The sequence.</b> The ordering constraint here is the only non-obvious part: <code>content.json</code> has to be live on the site before the Worker can fetch it, so the push comes before the deploy.</p>
+
+      <div class="code-block"><pre><code>node mcp/scripts/build-content.js   # generate content.json
+git add . &amp;&amp; git commit -m "..." &amp;&amp; git push
+
+cd mcp
+npm install
+npx wrangler login                  # one time, opens a browser
+npx wrangler dev                    # local, hot reload
+npx wrangler deploy</code></pre></div>
+
+      <p><b>Verifying it.</b> Curl is the fastest confidence check, and the only client that will not lie to you:</p>
+
+      <div class="code-block"><pre><code>curl -s https://your-worker.workers.dev/mcp -X POST \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</code></pre></div>
+
+      <p>Then call a tool, which is the real test since it exercises the <code>content.json</code> fetch rather than just the protocol handshake:</p>
+
+      <div class="code-block"><pre><code>-d '{"jsonrpc":"2.0","id":2,"method":"tools/call",
+     "params":{"name":"search_writing",
+     "arguments":{"query":"MCP identity"}}}'</code></pre></div>
+
+      <p><b>One maintenance note.</b> Regenerating <code>content.json</code> belongs in whatever you use to commit, otherwise it drifts from your posts and the server quietly starts answering out of date. I put it in the shell function I use to commit and push, gated on the build script existing, so it is a no-op in every other repo.</p>
+
+      <p>That is the whole build. Under an hour. What follows is the rest of the evening.</p>
+
+      <h2 class="post-subhead">1. The template everyone links to is deprecated</h2>
+
+      <p>Search for how to build a remote MCP server on Workers and you will find the same instructions repeatedly: run <code>npm create cloudflare@latest -- --template=cloudflare/ai/demos/remote-mcp-authless</code>, extend the <code>McpAgent</code> class, deploy. Blog posts from March and April, a few from May, all saying the same thing.</p>
+
+      <p>Cloudflare's own docs now say not to do that. From the current guide, verbatim in a callout: the quick-deploy templates still use the deprecated <code>McpAgent</code> path, and you should not use that path for a new server. <code>McpAgent</code> is deprecated and feature-frozen. Cloudflare's own comparison table lists it as the stateful, legacy-protocol option, which is the shape the 2026-07-28 spec moved away from.</p>
+
+      <p>The current API is <code>createMcpHandler</code> from <code>agents/mcp/server</code>. It creates a fresh server per request, which is the whole point of a stateless protocol.</p>
+
+      <p>The install is different too:</p>
+
+      <div class="code-block"><pre><code>npm i agents @modelcontextprotocol/server@2.0.0 zod</code></pre></div>
+
+      <p>Note the package. <code>@modelcontextprotocol/server</code> is SDK v2. <code>@modelcontextprotocol/sdk</code> is v1, the legacy one. Both will end up in your <code>node_modules</code> because <code>agents</code> pulls v1 in as a peer, so it is entirely possible to import from the wrong one and end up on the deprecated path without noticing. Check your imports.</p>
+
+      <h2 class="post-subhead">2. zod v4 versus zod v3</h2>
+
+      <p>Assemble a <code>package.json</code> by hand from an older example and <code>npm install</code> fails outright:</p>
+
+      <div class="code-block"><pre><code>npm error ERESOLVE unable to resolve dependency tree
+npm error Could not resolve dependency:
+npm error peer zod@"^4.0.0" from agents@0.20.1</code></pre></div>
+
+      <p><code>agents@0.20.1</code> requires zod v4. Worth understanding why npm lands where it does: <code>@modelcontextprotocol/sdk@1.30.0</code> arrives as a peer of <code>agents</code> and accepts <code>^3.25 || ^4.0</code>, so npm settles on v3 and then fails against the stricter constraint from <code>agents</code> itself.</p>
+
+      <p>Pin <code>^4.0.0</code> and reinstall clean. Resist <code>--legacy-peer-deps</code> here. That would install a zod the <code>agents</code> package cannot actually use, and you would trade a clear install error for a confusing runtime failure somewhere inside schema validation.</p>
+
+      <p>Worth knowing: the tool definitions in this server needed no changes, since <code>z.string()</code>, <code>z.boolean()</code>, <code>.optional()</code>, and <code>.describe()</code> are unaffected. Do not read that as a free upgrade generally. Zod 4 is a real major release with breaking changes, including a renamed <code>.superRefine()</code>, <code>error.errors</code> becoming <code>error.issues</code>, <code>ZodError</code> no longer extending <code>Error</code>, and different <code>.default()</code> behavior on optional fields. Simple tool schemas happen to sit in the safe part of that surface.</p>
+
+      <h2 class="post-subhead">3. 406 on the obvious curl</h2>
+
+      <p>Minor, but worth knowing before it costs you a few minutes. Curl the endpoint the obvious way, with just a JSON content type, and this comes back:</p>
+
+      <div class="code-block"><pre><code>{"jsonrpc":"2.0","error":{"code":-32000,
+  "message":"Not Acceptable: Client must accept both
+  application/json and text/event-stream"}}</code></pre></div>
+
+      <p>Streamable HTTP requires the client to accept both content types, so a bare <code>content-type: application/json</code> POST gets rejected before it reaches your code. The header you need:</p>
+
+      <div class="code-block"><pre><code>-H 'accept: application/json, text/event-stream'</code></pre></div>
+
+      <p>This one is worth internalizing because curl ends up being the only reliable client you have while everything else is failing for unrelated reasons.</p>
+
+      <h2 class="post-subhead">4. The TLS handshake failure that is not your fault</h2>
+
+      <p>My first deploy landed at <code>taylor-treece-mcp.taylor-treece-mcp.workers.dev</code>, which is what happens when your account subdomain and your Worker name are the same string. I changed the account subdomain, renamed the Worker, redeployed, and got this:</p>
+
+      <div class="code-block"><pre><code>curl: (35) OpenSSL/3.0.13: error:0A000410:SSL routines::sslv3
+alert handshake failure</code></pre></div>
+
+      <p>DNS resolved. TCP connected. TLS died. Nothing was misconfigured: Cloudflare provisions a wildcard certificate for the new <code>*.subdomain.workers.dev</code> and that takes time. Fifteen minutes later it worked.</p>
+
+      <p>Two things worth doing here. Use verbose curl rather than <code>-s</code>, which suppresses exactly the error message you need and leaves you staring at empty output. And keep the old Worker deployed until the new hostname answers, so you have a working fallback while the certificate provisions.</p>
+
+      <h2 class="post-subhead">5. The 405 that breaks older clients</h2>
+
+      <p>This is the interesting one, and it is a real architectural consequence rather than a papercut.</p>
+
+      <p>Streamable HTTP is not all POST. Legacy clients open a long-lived GET on the endpoint for the server-to-client SSE stream. Cloudflare's stateless compatibility lane documents its limits plainly: each POST creates a new server and transport, no MCP session ID persists, and HTTP GET and DELETE return 405.</p>
+
+      <p>So a legacy client POSTs initialize, gets a valid response through the compatibility lane, then opens the GET, receives a 405, and waits forever for a stream that will never exist. From the user's perspective the client just says "Connecting" and never stops.</p>
+
+      <p>Confirming it is one command:</p>
+
+      <div class="code-block"><pre><code>curl -i -X GET https://your-worker.workers.dev/mcp \
+  -H 'accept: text/event-stream'</code></pre></div>
+
+      <p>A 405 there means every session-based client will hang against your server.</p>
+
+      <p>The fix Cloudflare documents is a second lane. <code>createLegacyMcpHandler</code> serves an SDK v1 server over <code>WorkerTransport</code> with real session semantics. I run both:</p>
+
+      <div class="code-block"><pre><code>/mcp          stateless, current spec
+/mcp-legacy   session transport, older clients</code></pre></div>
+
+      <p>The part worth doing carefully is keeping one set of tool definitions. <code>registerTool</code> has the same signature on the v1 and v2 servers, so the tools live in their own module and get registered onto both. Two lanes, one definition, no drift. If you copy-paste the tools into both servers you will edit one and forget the other, probably within a week.</p>
+
+      <p>One constraint: the legacy server must be constructed per request rather than hoisted to module scope. One server cannot reconnect to several transports.</p>
+
+      <h2 class="post-subhead">6. The dev tool that swallows the request</h2>
+
+      <p>Six items on a list of five, and this is the one that cost the most time.</p>
+
+      <p>MCP Inspector would not connect. Not to localhost, not to the deployed URL, not to either lane. It sat at "Connecting" indefinitely while curl against the exact same endpoints returned correct responses every time.</p>
+
+      <p>The working theory was that the Inspector had not caught up to the stateless spec. Tidy, plausible, and wrong. What settled it was <code>npx wrangler tail</code>, left running while hitting connect. Zero requests. The Worker was never contacted at all.</p>
+
+      <p>The tell was in Cloudflare's own testing guide, which I had already read: their instructions show the Inspector serving on port 5173. Mine was on 6274. That mismatch was the hint that I was running something other than what the docs were written against.</p>
+
+      <p>Worth knowing how the Inspector is put together, because it explains what the browser devtools show you. It runs two processes: the client UI, and a separate proxy that actually talks to your server on the UI's behalf. So every request in the network tab goes to localhost, and the outbound call happens somewhere you cannot see from the browser. In my case the UI posted to the proxy, got a 200, opened an <code>events?sessionId=...</code> stream, and then nothing further ever reached my Worker.</p>
+
+      <p><code>npx @modelcontextprotocol/inspector@latest</code> gave me v2.1.0, which failed. Pinning the version the docs are written against worked immediately:</p>
+
+      <div class="code-block"><pre><code>npx @modelcontextprotocol/inspector@0.14.0</code></pre></div>
+
+      <p>The lesson is not about the Inspector. It is that when a client fails and curl succeeds, the fastest path to an answer is proving whether your server was contacted at all. <code>wrangler tail</code> answers that in about ten seconds, and it turns "something is wrong somewhere" into "the request never left the client," which is a much smaller problem.</p>
+
+      <h2 class="post-subhead">What I would tell someone starting tomorrow</h2>
+
+      <p>Read Cloudflare's <a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Build a Remote MCP server</a> and <a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/test-remote-mcp-server/" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">Test a Remote MCP Server</a> guides before any blog post, mine included. They are current, they are dated, and the deprecation callouts are the thing search results will not tell you.</p>
+
+      <p>Keep curl in the loop the entire time. It is the only client that will not lie to you while you are debugging four other things at once.</p>
+
+      <p>Run <code>wrangler tail</code> the moment a client misbehaves. Knowing whether a request arrived splits the problem space in half.</p>
+
+      <p>And build the two lanes. It is maybe thirty extra lines with shared tools, and it means the installed base of clients that have not migrated can still reach you. Given how much of this ecosystem shipped in the last two weeks, that is not a temporary concern.</p>
+
+      <p>Which is the ratio I would expect from anything a spec revision touched eleven days ago: the build is the easy part, and the ecosystem around it is where the evening goes.</p>
+
+      <h2 class="post-subhead">References</h2>
+
+      <p>Everything above traces back to one of these. Listed because search results on this topic are mostly older than the thing they describe, and knowing which sources are current saves more time than any of the individual fixes.</p>
+
+      <p class="ref"><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" target="_blank" rel="noopener noreferrer">The 2026-07-28 Specification</a><br>
+      <span>The release post from the MCP working group. Statelessness, the removal of the initialize handshake and session header, the new <code>Mcp-Method</code> and <code>Mcp-Name</code> headers, MRTR, and the authorization changes. Start here.</span></p>
+
+      <p class="ref"><a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/remote-mcp-server/" target="_blank" rel="noopener noreferrer">Cloudflare: Build a Remote MCP server</a><br>
+      <span>Where the deprecation callout lives. Also has the comparison table showing which handler to use for which situation, which is the fastest way to understand why <code>McpAgent</code> is the wrong starting point now.</span></p>
+
+      <p class="ref"><a href="https://developers.cloudflare.com/agents/model-context-protocol/apis/handler-api/" target="_blank" rel="noopener noreferrer">Cloudflare: MCP handler APIs</a><br>
+      <span>The reference I actually built against. <code>createMcpHandler</code> and <code>createLegacyMcpHandler</code>, the full options table, the factory lifecycle, and the documented limits of the stateless compatibility lane, including the 405 on GET.</span></p>
+
+      <p class="ref"><a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/test-remote-mcp-server/" target="_blank" rel="noopener noreferrer">Cloudflare: Test a Remote MCP Server</a><br>
+      <span>Inspector, the Workers AI Playground, and client configs for Claude Desktop, Cursor, and Windsurf. The port number in their Inspector example is what eventually pointed me at a version mismatch.</span></p>
+
+      <p class="ref"><a href="https://developers.cloudflare.com/agents/model-context-protocol/guides/migrate-to-mcp-sdk-v2/" target="_blank" rel="noopener noreferrer">Cloudflare: Migrate to MCP SDK v2</a><br>
+      <span>For anyone with an existing <code>McpAgent</code> server rather than a new build. Covers dual-era routing and the staged rollout.</span></p>
+
+      <p class="ref"><a href="https://github.com/modelcontextprotocol/inspector" target="_blank" rel="noopener noreferrer">MCP Inspector</a><br>
+      <span>The README documents the two-process design: client UI on 6274, proxy on 6277. Useful context for reading your own devtools output when a connection stalls.</span></p>
+
+      <p class="ref"><a href="https://zod.dev/v4/changelog" target="_blank" rel="noopener noreferrer">Zod 4 migration guide</a><br>
+      <span>Breaking changes ordered by impact. Worth a skim before bumping the major, even if your tool schemas turn out to sit in the safe part of the surface.</span></p>
+
+      <p class="ref"><a href="https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec/" target="_blank" rel="noopener noreferrer">AWS: How AgentCore Gateway supports the 2026-07-28 spec</a><br>
+      <span>Good on why the header changes matter to infrastructure, specifically routing and metering at the HTTP layer without parsing JSON bodies.</span></p>
+
+      <p class="ref"><a href="https://developers.googleblog.com/scaling-ai-agent-infrastructure-with-the-mcp-stateless-updates/" target="_blank" rel="noopener noreferrer">Google: Scaling AI agent infrastructure with the MCP stateless updates</a><br>
+      <span>Covers the same revision with more attention to the authorization side, including issuer verification and resource indicators.</span></p>
+    </div>
+    </div>
+  </section>
+
+  <!-- NAV BETWEEN ENTRIES -->
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px;">
+    <a href="/blogs/" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to B-01 / Field Notes
+    </a>
+  </section>
+
+  <!-- BACK TO HOME -->
+  <section class="sheet no-via" style="padding-top:0; padding-bottom:56px; text-align:center;">
+    <a href="../index.html#overview" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to A-01 / Overview
+    </a>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year"></span> Taylor Treece</p>
+  <p class="end-of-set">Sheet B-06</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

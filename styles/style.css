@@ -118,6 +118,110 @@ main::before {
   color: var(--accent);
 }
 
+/* ---------------- code ---------------- */
+
+code {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.code-block {
+  position: relative;
+  margin: 4px 0;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 16px 18px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+/* the inline-code chrome would double up inside a pre */
+.code-block pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 5px 10px;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.code-block:hover .copy-btn,
+.copy-btn:focus-visible {
+  opacity: 1;
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+  color: var(--paper);
+  border-color: var(--muted);
+}
+
+.copy-btn.copied {
+  opacity: 1;
+  color: var(--signal);
+  border-color: var(--signal);
+}
+
+/* touch devices have no hover, so keep it visible */
+@media (hover: none) {
+  .copy-btn {
+    opacity: 1;
+  }
+}
+
+/* ---------------- reference list (end of blog posts) ---------------- */
+
+.ref {
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+.ref a {
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.ref a:hover,
+.ref a:focus-visible {
+  text-decoration: underline;
+}
+
+.ref span {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 /* ---------------- blog post section headers ---------------- */
 
 .post-subhead {
@@ -403,6 +507,14 @@ h1.display {
 .notes-list li::marker {
   font-family: 'IBM Plex Mono', monospace;
   color: var(--accent);
+}
+
+/* Paragraphs inside a flex column keep their default margins, and flex gaps
+   do not collapse with them. Without this, spacing is the gap plus both
+   margins, which reads as far too airy in long-form posts. */
+.notes-list > p {
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 /* ---------------- revision log (experience) ---------------- */

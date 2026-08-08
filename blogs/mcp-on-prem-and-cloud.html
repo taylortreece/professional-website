@@ -61,14 +61,14 @@
   <!-- ARTICLE BODY -->
   <section class="sheet no-via">
     <div class="sheet-prose">
-    <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:22px;">
+    <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
       <p class="drop-cap">
         AI can't do much without context. It's (almost literally) like sticking a robot in a dark room. But like a moth, give it a light and it will move toward the stimuli. In this feeble, human-conjured metaphor, the light is your data and your business goals. So how do you get the light to your agent?<br><br><b><i>*Model Context Protocol has entered the chat*</i></b>
       </p>
 
       <p>Standing up your first MCP server takes about twenty minutes. Pick an SDK, define a tool, point it at something, watch an agent call it. It works. The room gets a little excited. Somebody starts talking about roadmaps.</p>
 
-      <p>And then somebody else asks how long it would take to do that against the systems the business actually runs on, and the temperature in the room changes. Actual architecture, not conjecture.</p>
+      <p>And then somebody else asks how long it would take to do that against the systems the business actually runs on, and the temperature in the room changes.</p>
 
       <p>That is the question worth being ready for, because the honest answer depends almost entirely on things nobody wants to bring up during a demo. Where does the system live. Who is the agent acting as. What happens when it writes something. I have spent the last three years in an environment where the answers to those were "a server down the hall," "nobody has decided," and "please do not."</p>
 
@@ -76,11 +76,11 @@
 
       <h2 class="post-subhead">Hybrid is the normal case</h2>
 
-      <p>Many iterations of the MCP and agentic hype cycle assume every business has already spent the money and the hours moving their on prem systems into a cloud tenant with modern identity sitting neatly in front of it. This is hilariously incorrect. What actually exists is some systems in a data center, some in the cloud, an identity provider bridging both, and a set of integrations somebody built under deadline pressure in 2019 (or 2009...) and has been afraid to touch since.</p>
+      <p>Many iterations of the MCP and agentic hype cycle assume every business has already spent the money and the hours moving their on prem systems into a cloud tenant with modern identity sitting neatly in front of it. This is hilariously incorrect. What actually exists is some systems in a data center, some in the cloud, an identity provider bridging both, and a set of integrations somebody built under deadline pressure in 2019 and has been afraid to touch since.</p>
 
-      <p>Sometimes that is a failure to modernize. More often it is just what a long term migration looks like from the inside, whether the holdup is resistance or budget, and the result is the same either way: a mess. Half your data has a modern API in front of it and half of it lives behind an export that runs at 2am. Identity works differently depending on which side of the house you are standing in. Nobody has a complete picture of what talks to what, and the person who did retired. This is the reality, not the dream, and it's basically everywhere. Otherwise how would we have jobs?</p>
+      <p>Sometimes that is a failure to modernize. More often it is just what a long term migration looks like from the inside, whether the holdup is resistance or budget, and the result is the same either way: a mess. Half your data has a modern API in front of it and half of it lives behind an export that runs at 2am. Identity works differently depending on which side of the house you are standing in. Nobody has a complete picture of what talks to what, and the person who did retired.</p>
 
-      <p>Dropping agents into that environment without a plan is an expensive way to learn a lesson. You will get a demo, then a pilot, then a quiet meeting about why the numbers never moved and why the client relationship is dead. I wrote about why that happens <a href="https://taylortreece.dev/blogs/hyper-automation-for-all" style="color:var(--accent);">over here</a>, but the short version is that automation reads what you actually have rather than what you meant, and a hybrid environment gives it a <i>lot</i> of material to work with.</p>
+      <p>Dropping agents into that without a plan is an expensive way to learn a lesson. You will get a demo, then a pilot, then a quiet meeting about why the numbers never moved. I wrote about why that happens <a href="https://taylortreece.dev/blogs/hyper-automation-for-all" style="color:var(--accent);">over here</a>, but the short version is that automation reads what you actually have rather than what you meant, and a hybrid environment gives it a <i>lot</i> of material to work with.</p>
 
       <p>The good news is that MCP genuinely does not care where an API runs. It cares about three things: whether the agent can reach it, whether it can prove who it is acting for, and whether it gets back something predictable. Every hard decision downstream is a version of one of those three, and most organizations cannot confidently answer any of them today.</p>
 

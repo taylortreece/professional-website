@@ -1,5 +1,40 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// add a copy button to every code block. Done in JS so posts only need
+// plain <div class="code-block"><pre><code>...</code></pre></div> markup.
+document.querySelectorAll('.code-block').forEach((block) => {
+  const code = block.querySelector('code');
+  if (!code || block.querySelector('.copy-btn')) return;
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.setAttribute('aria-label', 'Copy code to clipboard');
+
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+    } catch {
+      btn.textContent = 'Press Ctrl+C';
+      // clipboard API needs a secure context, so give the user a fallback
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+
+  block.appendChild(btn);
+});
+
 // contact form — submit via fetch so the page never redirects or reloads
 const contactForm = document.getElementById('contact-form');
 
@@ -66,8 +101,6 @@ if (navToggle && primaryNav) {
     });
   });
 }
-
-
 
 // highlight the current sheet in nav as you scroll
 const sections = document.querySelectorAll('main .sheet');
