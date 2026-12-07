@@ -26,13 +26,22 @@ const OUT = path.join(ROOT, "content.json");
 
 const EXPERIENCE = [
   {
+    title: "Solutions Architect",
+    org: "ConnexAI",
+    start: "2026-09",
+    end: "Present",
+    technologies: ["Conversational AI", "CCaaS", "Integrations", "Solution design"],
+    summary:
+      "Runs technical discovery with enterprise customers and designs solutions on ConnexAI's conversational AI and contact center platform. Scopes integrations with the CRMs, telephony, and back-office systems those solutions depend on, and builds the demos and proofs of concept that show them working.",
+  },
+  {
     title: "Director of Applications and Integrations",
     org: "William Carey University",
     start: "2025",
-    end: "Present",
+    end: "2026",
     technologies: ["ASP.NET", "C#", "Python", "SQL Server", "CI/CD", "SIS"],
     summary:
-      "Leads the migration from an on-prem to a cloud-based Student Information System and directs eight new third-party vendor integrations alongside it. Leads a four-person team and reports system status and risk directly to executive leadership and the board. Cleaned up three legacy platforms and set team standards for source control, CI/CD, and documentation.",
+      "Led the migration from an on-prem to a cloud-based Student Information System and directed eight new third-party vendor integrations alongside it. Led a four-person team and reported system status and risk directly to executive leadership and the board. Cleaned up three legacy platforms and set team standards for source control, CI/CD, and documentation.",
   },
   {
     title: "Senior Programmer",
@@ -53,17 +62,31 @@ const EXPERIENCE = [
       "Built RESTful APIs on ASP.NET 7 connecting academic and administrative systems that had not previously exchanged data. Applied machine learning and generative AI to automate transcript translation, cutting processing effort by roughly 98%.",
   },
   {
-    title: "Solutions Developer / Pre-Sales CX",
+    title: "Solutions Developer and Pre-Sales Engineer",
     org: "Waterfield Technologies",
     start: "2022",
     end: "2023",
     technologies: ["Twilio Flex", "React", "Redux", "Node.js", "CCaaS"],
     summary:
-      "Designed and demoed twelve custom CCaaS environments on Twilio Flex, React, and Node.js, with more than 80% converting to follow-on phases. Ran discovery, wrote SOWs, and built estimates and pricing models. Stepped into a failing client engagement, ran a fast re-discovery and redesign, and kept the contract alive for two additional phases. Built deployment tooling that cut environment setup time by about eight hours.",
+      "Built and demoed twelve custom CCaaS environments on Twilio Flex, React, and Node.js, writing the Flex plugins, Studio flows, TaskRouter configuration, and integrations behind each, with more than 80% converting to follow-on phases. Ran discovery, wrote SOWs, and built estimates and pricing models. Stepped into a failing client engagement, ran a fast re-discovery, redesigned and rebuilt the solution, and kept the contract alive for two additional phases. Built deployment tooling that cut environment setup time by about eight hours.",
   },
 ];
 
 const PROJECTS = [
+  {
+    id: "mcp-portfolio-server",
+    name: "Portfolio MCP server",
+    org: "taylortreece.dev",
+    detail:
+      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless.",
+  },
+  {
+    id: "streetcat-dev",
+    name: "streetcat.dev",
+    org: "Street Cat Digital Solutions",
+    detail:
+      "Design and build of a web studio's site: static pages on Cloudflare Pages, an interactive plan builder, working contact forms, and search and share groundwork.",
+  },
   {
     id: "internal-toolbox",
     name: "Internal tools platform",
@@ -201,12 +224,12 @@ function main() {
     generatedAt: new Date().toISOString(),
     person: {
       name: "Taylor Treece",
-      title: "Director of Applications and Integrations",
+      title: "Solutions Architect at ConnexAI",
       location: "Hattiesburg, MS",
       site: "https://taylortreece.dev",
       linkedin: "https://www.linkedin.com/in/taylor-treece-dev/",
       summary:
-        "Solutions-focused technical leader working across enterprise application development, systems integration, and AI-driven automation. Currently directing a cloud SIS migration and eight vendor integrations in higher education. Previously pre-sales and solutions consulting on cloud contact center platforms.",
+        "Solutions architect working across conversational AI, contact center architecture, systems integration, and AI-driven automation. Currently a Solutions Architect at ConnexAI. Previously Director of Applications and Integrations at William Carey University, leading a cloud SIS migration and eight vendor integrations, and before that a solutions developer and pre-sales engineer building and selling cloud contact center solutions on Twilio Flex.",
     },
     experience: EXPERIENCE,
     projects: PROJECTS,

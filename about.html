@@ -5,16 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About | Taylor Treece</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
-<meta name="description" content="About Taylor Treece, Director of Applications and Integrations at William Carey University. Background, working philosophy, and case studies in enterprise architecture and AI-driven automation.">
+<meta name="description" content="About Taylor Treece, Solutions Architect at ConnexAI. Background, working philosophy, and case studies in conversational AI, systems integration, and automation.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="About | Taylor Treece">
 <meta property="og:description" content="Background, working philosophy, and project case studies in enterprise architecture and AI-driven automation.">
 <meta property="og:url" content="https://taylortreece.dev/about">
-<meta property="og:image" content="https://taylortreece.dev/images/portrait.png">
+<link rel="canonical" href="https://taylortreece.dev/about">
+<meta property="og:site_name" content="Taylor Treece">
+<meta property="og:image" content="https://taylortreece.dev/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taylor Treece, Solutions Architect at ConnexAI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About | Taylor Treece">
 <meta name="twitter:description" content="Background, working philosophy, and project case studies in enterprise architecture and AI-driven automation.">
-<meta name="twitter:image" content="https://taylortreece.dev/images/portrait.png">
+<meta name="twitter:image" content="https://taylortreece.dev/images/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,11 +29,12 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Taylor Treece",
-  "jobTitle": "Director of Applications and Integrations",
+  "jobTitle": "Solutions Architect",
   "worksFor": {
     "@type": "Organization",
-    "name": "William Carey University"
+    "name": "ConnexAI"
   },
+  "knowsAbout": ["Solutions architecture", "Conversational AI", "Contact center architecture", "CCaaS", "Systems integration", "API architecture", "AI automation", "Model Context Protocol"],
   "url": "https://taylortreece.dev/about",
   "image": "https://taylortreece.dev/images/portrait.png",
   "email": "mailto:taylor@taylortreece.dev",
@@ -43,7 +49,8 @@
     "addressCountry": "US"
   },
   "sameAs": [
-    "https://www.linkedin.com/in/taylor-treece-dev/"
+    "https://www.linkedin.com/in/taylor-treece-dev/",
+    "https://github.com/taylortreece"
   ]
 }
 </script>
@@ -60,8 +67,9 @@
     <a href="index.html#overview"><span class="sheet-no">U1</span>Overview</a>
     <a href="index.html#notes"><span class="sheet-no">U2</span>About</a>
     <a href="index.html#log"><span class="sheet-no">U3</span>Log</a>
-    <a href="index.html#legend"><span class="sheet-no">U4</span>Legend</a>
-    <a href="index.html#contact"><span class="sheet-no">U5</span>Contact</a>
+    <a href="index.html#work"><span class="sheet-no">U4</span>Work</a>
+    <a href="index.html#legend"><span class="sheet-no">U5</span>Legend</a>
+    <a href="index.html#contact"><span class="sheet-no">U6</span>Contact</a>
     <a href="blogs/"><span class="sheet-no">J1</span>Blog</a>
   </nav>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
@@ -87,9 +95,10 @@
     <h2 class="display h2">Background</h2>
     <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:22px;">
       <p>I studied business administration at the University of Mississippi, which turned out to be more useful later than it felt at the time; most of my job now is translating between people who think in requirements documents and people who think in quarterly numbers, and that started here. A few years after graduating, I made the switch into software, enrolling in Flatiron School's development program in 2020 to actually learn to build the things I'd been specifying.</p>
-      <p>Flatiron led to Waterfield Technologies, where I landed on the pre-sales and solutions side of a contact-center software company. That job had almost nothing to do with writing code day to day and everything to do with listening: sitting in discovery calls, figuring out what a client's support team actually needed versus what they'd asked for, then building a working demo of it before the deal ever closed. I designed and stood up a dozen of those environments on Twilio Flex, and more than 80% of them turned into paid follow-on work, which told me the discovery part was worth taking seriously.</p>
-      <p>In 2023 I moved into higher education as a Software Analyst at William Carey University, largely because I wanted to build things that outlasted a single sales cycle. The first real project was automating transcript translation with machine learning and generative AI, a task that used to take the registrar's office a lot of manual hours and now takes a fraction of that. From there I moved to Senior Programmer, building the internal tools platform the university's departments now run on, and in 2025 into Director of Applications and Integrations, where I lead a four-person team and report directly to executive leadership on where the university's systems are headed.</p>
-      <p>I started an MBA at William Carey in 2024, mostly because the higher I've moved, the more of my week is spent in rooms with a board or a budget in them, and I wanted to be better prepared for those conversations, not just the technical ones.</p>
+      <p>Flatiron led to Waterfield Technologies, where I was a solutions developer and a pre-sales engineer at the same time, which meant doing both halves of the job. On the build side, I wrote the Flex plugins, Studio flows, TaskRouter configuration, and the integration layer underneath, in React and Node.js. On the sales side, I sat in discovery calls, figuring out what a client's support team actually needed versus what they'd asked for, then had a working build of it running before the deal ever closed. I built and stood up a dozen of those environments on Twilio Flex, and more than 80% of them turned into paid follow-on work, which told me the discovery part was worth taking seriously.</p>
+      <p>In 2023 I moved into higher education as a Software Analyst at William Carey University, largely because I wanted to build things that outlasted a single sales cycle. The first real project was automating transcript translation with machine learning and generative AI, a task that used to take the registrar's office a lot of manual hours and now takes a fraction of that. From there I moved to Senior Programmer, building the internal tools platform the university's departments now run on, and in 2025 into Director of Applications and Integrations, where I led a four-person team and reported directly to executive leadership on where the university's systems were headed.</p>
+      <p>In September 2026 I joined ConnexAI as a Solutions Architect, which brings me back to the contact center work I started in, now with conversational AI at the center of it. The job is the part of Waterfield I liked best: sitting with a customer's team, working out what they actually need, and designing the solution and integrations that get them there.</p>
+      <p>I started an MBA at William Carey in 2024 and am still working through it, mostly because the higher I've moved, the more of my week is spent in rooms with a board or a budget in them, and I wanted to be better prepared for those conversations, not just the technical ones.</p>
     </div>
     </div>
   </section>
@@ -117,13 +126,13 @@
 
       <div class="log-row" role="row">
         <span class="log-rev" role="cell">C1</span>
-        <span class="log-date" role="cell">2025 – Present</span>
+        <span class="log-date" role="cell">2025 – 2026</span>
         <span class="log-role" role="cell">
           <strong>Cloud SIS migration</strong>
           William Carey University
         </span>
         <span class="log-desc" role="cell">
-          <p style="margin:0 0 10px; color:var(--paper); opacity:0.9; font-size:15px;">Moving a university off an on-premises Student Information System means every downstream integration (admissions, financial aid, registrar, advising) has to be re-mapped against the new platform without breaking mid-semester. I'm directing that migration alongside 8 new third-party vendor integrations running in parallel, which means most weeks are spent sequencing dependencies: which vendor's API has to be stable before another team can build against it, and which legacy workaround has to survive one more semester before it can finally be retired.</p>
+          <p style="margin:0 0 10px; color:var(--paper); opacity:0.9; font-size:15px;">Moving a university off an on-premises Student Information System means every downstream integration (admissions, financial aid, registrar, advising) has to be re-mapped against the new platform without breaking mid-semester. I directed that migration alongside 8 new third-party vendor integrations running in parallel, which meant most weeks were spent sequencing dependencies: which vendor's API has to be stable before another team can build against it, and which legacy workaround had to survive one more semester before it could finally be retired.</p>
         </span>
       </div>
 
@@ -147,7 +156,7 @@
           Waterfield Technologies
         </span>
         <span class="log-desc" role="cell">
-          <p style="margin:0 0 10px; color:var(--paper); opacity:0.9; font-size:15px;">A contact-center engagement was going sideways and close to being lost entirely. I stepped in, ran a fast round of re-discovery to figure out where the original scope had drifted from what the client actually needed, and redesigned the solution around that. The engagement didn't just survive; it expanded into two additional phases, and it's the project that taught me most of what's in the "how I work" section above.</p>
+          <p style="margin:0 0 10px; color:var(--paper); opacity:0.9; font-size:15px;">A contact-center engagement was going sideways and close to being lost entirely. I stepped in, ran a fast round of re-discovery to figure out where the original scope had drifted from what the client actually needed, and redesigned and rebuilt the solution around that. The engagement didn't just survive; it expanded into two additional phases, and it's the project that taught me most of what's in the "how I work" section above.</p>
         </span>
       </div>
 
@@ -176,7 +185,7 @@
         </span>
         <span class="log-desc" role="cell">
           <ul>
-            <li>Leadership, project management, strategic thinking, and team collaboration, alongside a full-time director role.</li>
+            <li>Leadership, project management, strategic thinking, and team collaboration, alongside full-time work.</li>
           </ul>
         </span>
       </div>
@@ -226,7 +235,7 @@
 
 <footer class="site-foot">
   <p>© <span id="year"></span> Taylor Treece</p>
-  <p class="end-of-set">Sheet A-02 of A-05</p>
+  <p class="end-of-set">Sheet A-02 of A-06</p>
 </footer>
 
 <script src="js/main.js"></script>
