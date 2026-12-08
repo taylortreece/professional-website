@@ -377,9 +377,6 @@ a { color: inherit; }
   outline-offset: 4px;
 }
 
-.sheet-no {
-  color: var(--accent);
-}
 
 /* ---------------- sheet sections ---------------- */
 
@@ -556,7 +553,7 @@ h1.display {
 
 .log-head {
   display: grid;
-  grid-template-columns: 60px 140px 260px 1fr;
+  grid-template-columns: 140px 260px 1fr;
   gap: 24px;
   padding: 10px 0;
   font-family: 'IBM Plex Mono', monospace;
@@ -568,17 +565,12 @@ h1.display {
 
 .log-row {
   display: grid;
-  grid-template-columns: 60px 140px 260px 1fr;
+  grid-template-columns: 140px 260px 1fr;
   gap: 24px;
   padding: 28px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.log-rev {
-  font-family: 'IBM Plex Mono', monospace;
-  color: var(--accent);
-  font-size: 14px;
-}
 
 .log-date {
   font-family: 'IBM Plex Mono', monospace;
