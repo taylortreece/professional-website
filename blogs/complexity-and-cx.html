@@ -3,26 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scope Is the Design Work | Taylor Treece</title>
+<title>How to Prevent Scope Creep in Contact Center Projects</title>
 <link rel="icon" type="image/png" href="../images/favicon.png">
-<meta name="description" content="A field note from Taylor Treece on discovering real scope, holding it against reasonable pressure, and the delivery practices that protect both simplicity and ROI in CCaaS work.">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Scope Is the Design Work">
-<meta property="og:description" content="Finding real scope in discovery, holding it against reasonable pressure, and why simplicity and ROI are two separate arguments.">
-<meta property="og:url" content="https://taylortreece.dev/blogs/complexity-and-cx">
+<meta name="description" content="How to prevent scope creep: ask better discovery questions, put requests in phases, and say it the day you notice. Lessons from twelve CCaaS deployments.">
 <link rel="canonical" href="https://taylortreece.dev/blogs/complexity-and-cx">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Taylor Treece">
+<meta property="og:title" content="How to Prevent Scope Creep in Contact Center Projects">
+<meta property="og:description" content="How to prevent scope creep: ask better discovery questions, put requests in phases, and say it the day you notice. Lessons from twelve CCaaS deployments.">
+<meta property="og:url" content="https://taylortreece.dev/blogs/complexity-and-cx">
 <meta property="og:image" content="https://taylortreece.dev/images/blog-images/complexity-and-cs.jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Scope Is the Design Work">
-<meta name="twitter:description" content="Finding real scope in discovery, holding it against reasonable pressure, and why simplicity and ROI are two separate arguments.">
-<meta name="twitter:image" content="https://taylortreece.dev/images/blog-images/complexity-and-cs.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/style.css">
+<meta property="article:published_time" content="2026-07-30">
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Prevent Scope Creep in Contact Center Projects","description":"How to prevent scope creep: ask better discovery questions, put requests in phases, and say it the day you notice. Lessons from twelve CCaaS deployments.","image":["https://taylortreece.dev/images/blog-images/complexity-and-cs.jpeg"],"datePublished":"2026-07-30","dateModified":"2026-12-25","author":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/about"},"publisher":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/"},"mainEntityOfPage":"https://taylortreece.dev/blogs/complexity-and-cx"}</script>
+<meta name="article" content="ab35aaba628 1">
 </head>
 <body>
 
@@ -39,7 +38,7 @@
     <a href="../index.html#work">Work</a>
     <a href="../index.html#legend">Legend</a>
     <a href="../index.html#contact">Contact</a>
-    <a href="/blogs/" style="color:var(--paper)">Blog</a>
+    <a href="." style="color:var(--paper)">Blog</a>
   </nav>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
     <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -52,10 +51,8 @@
   <section class="sheet sheet-overview no-via">
     <p class="eyebrow">FIELD NOTES</p>
     <div class="sheet-prose">
-    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">Scope Is the Design Work</h1>
-    <p class="role-line">Field Notes | Waterfield Technologies</p>
-
-    <figure class="post-hero">
+    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">How to Prevent Scope Creep in Contact Center Projects</h1>
+    <p class="role-line">Field Notes | By <a href="https://taylortreece.dev/about">Taylor Treece</a> · <time datetime="2026-07-30">Jul 30, 2026</time> · Updated <time datetime="2026-12-25">Dec 25, 2026</time></p><figure class="post-hero">
       <img src="/images/blog-images/complexity-and-cs.jpeg" alt="A drop of water landing and sending out ripples">
     </figure>
     </div>
@@ -65,25 +62,38 @@
   <section class="sheet no-via">
     <div class="sheet-prose">
     <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
-      <p class="drop-cap">Building to scope is table stakes. Any competent delivery team can execute a signed SOW. The harder skill, and the one that decides whether an engagement is actually good, is shaping that scope in the first place and then holding it while a dozen reasonable people try to grow it.</p>
-
-      <p>I spent a year at Waterfield Technologies on both halves of that: discovery sessions, SOWs, estimates and pricing models, then the build itself. Studio flows, TaskRouter configuration, custom Flex plugins, the integration layer underneath. Twelve deployments, more than 80% of which went on to a follow-on phase. The ones that went well were not the ones where I built the most.</p>
-
-      <p>Scope discovery is not a requirements-gathering meeting. Ask a stakeholder what they want and you get a wish list assembled from vendor decks and whatever frustrated them last quarter. Ask a supervisor to walk you through their three highest-volume interaction types end to end and you get the actual operation: where agents hesitate, which panels they ignore, which numbers they check every morning, which reports nobody has opened since onboarding. That second conversation is the one that should shape the SOW, because a document built from a wish list specifies features while the operation needs a workflow.</p>
-
-      <p>Once it is signed, the rest of the job is holding the line, and there are two reasons to do that. They are worth stating separately because they persuade different people in the room. The first is simplicity: every additional component is another thing to maintain, another thing that breaks when a queue gets renamed, another artifact whose definition of "handled" quietly diverges from the platform's. The second is ROI: hours spent on work that does not move an operational number are hours the client paid for and did not need. Their value drops and your margin drops at the same time.</p>
-
-      <p>In practice, holding scope starts with reaching for code earlier than feels natural. A Studio flow can hand off at nearly any node: a Function, a webhook, whatever service you point it at. When a routing decision got complicated, the path of least resistance was often another menu or some intermediate step that pushed work onto the caller or the agent. Menu depth is usually a symptom of decisioning that belonged behind the flow. Let the code do the ANI lookup, query the CRM for open cases, check account state, and route on what you already know. Every level resolved programmatically is a level nobody has to navigate, mis-key, abandon, or zero out of into a queue that was never scoped to receive it. That is also how tailored work stays contained: the tailoring lives in a Function you can read in one sitting instead of twelve more widgets on a canvas.</p>
-
-      <p>Which is the broader point about these platforms. Flex, Studio, and every other CCaaS builder ship with a drag-and-drop canvas, and it is easy to read that as permission to stop thinking like an engineer. The canvas changes the syntax, not the rules. Two practices carry most of the weight. Do not take five steps to do something that takes one: a widget chain that fetches a value, writes it to flow variables, hands it to a subflow, then re-reads it downstream is four places to break and four places the next consultant has to trace. And keep a single source of truth. The pattern I hit most often was the same customer attribute pulled fresh at three separate points, or maintained in both the CRM and a Flex worker attribute, or recalculated on every task instead of resolved once and passed forward. Duplicated state drifts whether it lives in a repository or on a canvas, and once it drifts nobody can tell you which copy is authoritative.</p>
-
-      <p>Reporting is where this gets expensive fastest. Nearly every engagement produced a list of custom reports and dashboards longer than what the operation ended up using. Some of it is necessary. A large share is already in native historical reporting or derivable from data the platform captures anyway, so building it means standing up a second pipeline for numbers that already exist somewhere authoritative. Same single-source problem, much larger surface area, and it eats exactly the hours that should have gone to routing or integration. Scoping a report out is rarely telling a client no. Most of the time it is pointing them at the thing that already answers the question.</p>
-
-      <p>None of this works if you sit on it. When something starts growing past what was scoped, raise it the day you notice, not the week before UAT. Tell the PM the estimate is drifting and why. Tell the implementation consultant what the flow is turning into. Tell the client what a request costs in hours and what it displaces, plainly, because most of the time they are asking for an outcome and are perfectly willing to reach it a cheaper way. The engagements that went sideways on me went sideways quietly. One I stepped into had drifted far enough from what the client actually needed that it was close to being lost. A fast round of re-discovery and a redesign brought it back, and it ran two more phases. That was recoverable, but only because somebody finally said something out loud.</p>
-
-      <p>When a request is legitimate but does not belong in this phase, put it in the next one. Phasing is not a stalling tactic. It is how a go-live date stays credible while the request still gets taken seriously. It also sorts real needs from enthusiasm: a surprising number of must-haves quietly fall off the phase-two list once the operation has lived with the phase-one build for a month.</p>
-
-      <p>The connective tissue in all of it is building intuitively and asking questions when the intuition does not fire. If a flow is getting hard to explain out loud, it is too complicated. If you cannot name which operational number a component moves, go ask someone who can. If you are guessing at how a workflow runs, you are guessing at scope, and that guess surfaces later as either a change request or an agent quietly working around your build eight hours a day. The instinct to ask one more question in discovery is worth more than any amount of build speed after it.</p>
+<p class="drop-cap">You prevent scope creep in two places: before the contract is signed, by finding out what the operation really needs, and after, by saying something the day a request stops fitting. Most teams work on the second and skip the first.</p>
+<p>I spent a year at Waterfield Technologies on both halves: discovery, SOWs, estimates and pricing, then the build. Twelve deployments, more than 80% of which went on to a follow-on phase. The ones that went well were not the ones where I built the most.</p>
+<h2 class="post-subhead">What is scope creep?</h2>
+<p>Scope creep is work that joins a project without anyone deciding it should: no new hours, no new date, no conversation. A request is not scope creep. A request that slides in quietly is.</p>
+<p>It is rarely one big thing. It is a dozen reasonable people each asking for something small.</p>
+<h2 class="post-subhead">Start in discovery, with better questions</h2>
+<p>Ask a stakeholder what they want, and you get a wish list assembled from vendor decks and whatever frustrated them last quarter. Ask a supervisor to walk you through the work, and you get the actual operation. So ask:</p>
+<ul style="margin:0;padding-left:24px"><li>What are your three highest-volume interaction types? Walk me through each one, end to end.</li><li>Where do agents hesitate?</li><li>Which panels on the screen do they ignore?</li><li>Which numbers do you check every morning?</li><li>Which reports has nobody opened since onboarding?</li></ul>
+<p>A document built from a wish list specifies features. The operation needs a workflow. The second conversation is the one that should shape the SOW.</p>
+<h2 class="post-subhead">How to hold scope once the SOW is signed</h2>
+<p>There are two reasons to hold the line, and they persuade different people in the room.</p>
+<ul style="margin:0;padding-left:24px"><li><strong>Simplicity.</strong> Every extra component is another thing to maintain, and another thing that breaks when a queue gets renamed.</li><li><strong>ROI.</strong> Hours spent on work that does not move an operational number are hours the client paid for and did not need. Their value drops and your margin drops at the same time.</li></ul>
+<p>If you cannot name the number a component moves, go ask someone who can.</p>
+<h2 class="post-subhead">What to say when a request does not fit</h2>
+<p>Say it the day you notice, not the week before UAT. Tell the PM the estimate is drifting and why. Tell the client what the request costs in hours and what it displaces.</p>
+<ul style="margin:0;padding-left:24px"><li><strong>It is worth doing, but not now:</strong> &quot;Good idea. Let&#39;s put it in phase two so we keep the go-live date.&quot;</li><li><strong>It costs more than they think:</strong> &quot;That is about 20 hours, and it would push back the CRM work. Which matters more to you?&quot;</li><li><strong>Something already does it:</strong> &quot;The platform has a report for that. Let me show you.&quot;</li><li><strong>You are not sure what they need:</strong> &quot;What would you do with that if you had it tomorrow?&quot;</li></ul>
+<p>Most people are asking for an outcome, and they are perfectly willing to reach it a cheaper way.</p>
+<p>Phasing is not a stalling tactic. It keeps the date credible while the request still gets taken seriously. It also sorts needs from enthusiasm: a surprising number of must-haves fall off the phase-two list once the operation has lived with phase one for a month.</p>
+<h2 class="post-subhead">Where contact center projects creep the most</h2>
+<p><strong>Reports.</strong> Nearly every engagement produced a list of custom reports longer than what the operation ended up using. A large share is already in the platform&#39;s own reporting. Building it again means a second pipeline for numbers that already exist, and it eats the hours that should have gone to routing or integration.</p>
+<p><strong>Menus.</strong> When a routing decision gets complicated, the easy path is another menu. Menu depth is usually a symptom of a decision that belonged in code. Look up the caller, check the CRM for open cases, and route on what you already know. Every level resolved that way is one nobody has to navigate, mis-key or abandon.</p>
+<p><strong>The canvas.</strong> Studio, Flex and every other CCaaS builder come with drag and drop, and it is easy to read that as permission to stop thinking like an engineer. The canvas changes the syntax, not the rules. Two of them carry most of the weight:</p>
+<ul style="margin:0;padding-left:24px"><li>Do not take five steps to do something that takes one.</li><li>Keep one source of truth. If the same customer attribute is fetched at three separate points, the copies will drift, and nobody will be able to tell you which one is right.</li></ul>
+<h2 class="post-subhead">Can a project recover from scope creep?</h2>
+<p>Yes, if somebody says something out loud. The engagements that went sideways on me went sideways quietly. One I stepped into had drifted far enough from what the client needed that it was close to being lost. A fast round of re-discovery and a redesign brought it back, and it ran two more phases.</p>
+<h2 class="post-subhead">A quick scope check</h2>
+<p>Run through this once a week.</p>
+<ol style="margin:0;padding-left:24px"><li>Can I explain this flow out loud? If not, it is too complicated.</li><li>Which operational number does each piece move?</li><li>What did we agree to this week that is not in the SOW?</li><li>Who have I told?</li><li>Where am I guessing at how the work runs?</li></ol>
+<p>That last one matters most. If you are guessing at how a workflow runs, you are guessing at scope, and the guess comes back later as a change request, or as an agent quietly working around your build eight hours a day. One more question in discovery is worth more than any amount of build speed after it.</p>
+<p>If the work you are scoping involves agents, <a href="https://taylortreece.dev/blogs/mcp-on-prem-and-cloud">the same questions apply to MCP tools</a>.</p>
+<h2 class="post-subhead">More from Field Notes</h2>
+<ul style="margin:0;padding-left:24px"><li><a href="what-is-personal-agent-protocol-a-contact-center-view">What Is Personal Agent Protocol? A Contact Center View</a></li><li><a href="mcp-portfolio-server">How to Build an MCP Server on Cloudflare Workers</a></li><li><a href="mcp-on-prem-and-cloud">On-Prem MCP Server: How to Connect Agents Safely</a></li></ul>
     </div>
     </div>
   </section>
@@ -96,7 +106,7 @@
   </section>
 
   <!-- BACK TO HOME -->
-  <section class="sheet no-via" style="padding-top:0; padding-bottom:56px; text-align:center;">
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px; text-align:center;">
     <a href="../index.html#overview" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
       <span aria-hidden="true">←</span> Back to Overview
     </a>
