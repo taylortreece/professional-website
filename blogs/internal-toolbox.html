@@ -3,26 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Building a Toolbox on Thirty Years of On-Prem | Taylor Treece</title>
+<title>Legacy System Modernization Without a Rewrite</title>
 <link rel="icon" type="image/png" href="../images/favicon.png">
-<meta name="description" content="A field note from Taylor Treece on building an on-prem internal tools platform with Blazor, ASP.NET, and SQL Server, designed to move to the cloud when the institution was ready.">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Building a Toolbox on Thirty Years of On-Prem">
-<meta property="og:description" content="Blazor, ASP.NET, and SQL Server on prem, built to move when the institution was ready. Why vendor independence is a prerequisite for automation.">
-<meta property="og:url" content="https://taylortreece.dev/blogs/internal-toolbox">
+<meta name="description" content="Legacy system modernization, one tool at a time: how I built an on-prem toolbox beside a decades-old student system, ready to move to the cloud later.">
 <link rel="canonical" href="https://taylortreece.dev/blogs/internal-toolbox">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Taylor Treece">
+<meta property="og:title" content="Legacy System Modernization Without a Rewrite">
+<meta property="og:description" content="Legacy system modernization, one tool at a time: how I built an on-prem toolbox beside a decades-old student system, ready to move to the cloud later.">
+<meta property="og:url" content="https://taylortreece.dev/blogs/internal-toolbox">
 <meta property="og:image" content="https://taylortreece.dev/images/blog-images/internal-toolbox.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Building a Toolbox on Thirty Years of On-Prem">
-<meta name="twitter:description" content="Blazor, ASP.NET, and SQL Server on prem, built to move when the institution was ready. Why vendor independence is a prerequisite for automation.">
-<meta name="twitter:image" content="https://taylortreece.dev/images/blog-images/internal-toolbox.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles/style.css">
+<meta property="article:published_time" content="2026-08-02">
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Legacy System Modernization Without a Rewrite","description":"Legacy system modernization, one tool at a time: how I built an on-prem toolbox beside a decades-old student system, ready to move to the cloud later.","image":["https://taylortreece.dev/images/blog-images/internal-toolbox.png"],"datePublished":"2026-08-02","dateModified":"2026-12-25","author":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/about"},"publisher":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/"},"mainEntityOfPage":"https://taylortreece.dev/blogs/internal-toolbox"}</script>
+<meta name="article" content="a1f6a221ca2 1">
 </head>
 <body>
 
@@ -39,7 +38,7 @@
     <a href="../index.html#work">Work</a>
     <a href="../index.html#legend">Legend</a>
     <a href="../index.html#contact">Contact</a>
-    <a href="/blogs/" style="color:var(--paper)">Blog</a>
+    <a href="." style="color:var(--paper)">Blog</a>
   </nav>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
     <span class="bar"></span><span class="bar"></span><span class="bar"></span>
@@ -52,10 +51,8 @@
   <section class="sheet sheet-overview no-via">
     <p class="eyebrow">FIELD NOTES</p>
     <div class="sheet-prose">
-    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">Building a Toolbox on Thirty Years of On-Prem</h1>
-    <p class="role-line">Field Notes | Higher Education</p>
-
-    <figure class="post-hero">
+    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">Legacy System Modernization Without a Rewrite</h1>
+    <p class="role-line">Field Notes | By <a href="https://taylortreece.dev/about">Taylor Treece</a> · <time datetime="2026-08-02">Aug 2, 2026</time> · Updated <time datetime="2026-12-25">Dec 25, 2026</time></p><figure class="post-hero">
       <img src="/images/blog-images/internal-toolbox.png" alt="Illustration of older office and classroom technology: a floppy disk, pencil sharpener, chalkboard, overhead projector, and a CRT desktop computer">
     </figure>
     </div>
@@ -65,27 +62,29 @@
   <section class="sheet no-via">
     <div class="sheet-prose">
     <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
-      <p class="drop-cap">A lot of institutions are running on a Student Information System that predates most of the people using it. The one I inherited had been in place for decades, and everything built since had been built the way you built things at the time: inside the vendor platform, with custom tables added alongside the vendor's own, on servers in a room down the hall. Years of one-off tools, reports, and utilities that departments used daily and that worked.</p>
-
-      <p>That is not a story about anyone making bad calls. It is a story about what was available. When those decisions were made there was no in-house web development practice to build against, no cloud to move to, and no reason to think the vendor platform was a risky place to put things. Each layer got added on top of the one before it because that was the surface that existed. Anyone who has worked in higher ed IT, or in any institution older than the software it runs on, has watched the same accumulation happen.</p>
-
-      <p>What had changed was the horizon. A cloud SIS migration was coming. Custom tables sitting in a vendor's database and tools living inside a vendor's interface do not travel well, and the closer that migration got, the more expensive they would be to unwind. The question was not whether to deal with it. It was whether that work would happen under a go-live deadline or ahead of one.</p>
-
-      <p>So I built the toolbox. Blazor front end, ASP.NET Web APIs behind it, SQL Server underneath, authorization driven by existing directory group membership. All of it running on prem, because that is where the institution was, and all of it built so that on prem was a deployment target rather than an assumption baked into the code.</p>
-
-      <p>That last part drove most of the technical decisions. The front end talks to APIs over HTTP rather than reaching into a database directly. Environment specifics live in configuration rather than in the code. Data access goes through the API layer instead of being scattered across the UI. None of that is exotic, and all of it is ordinary practice anywhere that has been doing web development for a while. It mattered here because the same application that runs on a server down the hall can run somewhere else later without being rewritten, which meant the institution would not have to make the cloud decision and the rebuild decision at the same time.</p>
-
-      <p>I split the API layer in two: one for internal tooling, one for vendor integrations. Those are different trust boundaries and they earn different surfaces. Serving both from a single API with route-level filtering would have saved setup time and cost more later, because every endpoint added afterward would have to correctly identify which side of the boundary it belonged on. Two separate APIs makes that boundary structural rather than something a developer has to remember, and the separation is enforced by what exists on each surface instead of by convention.</p>
-
-      <p>Authorization leans on the directory the institution already ran. Group membership determines which tools a person sees, with separate administrative groups layered on top. The useful consequence is that access is not managed inside the application at all. It is managed where it already was, by the people who already did it. Granting someone access to a department's tooling is a group membership change rather than a ticket to my team, and access ends when their account does. Homegrown permission systems usually get the granting right and the revoking wrong.</p>
-
-      <p>SQL Server holds everything, but in a database of our own rather than as additional tables inside the vendor's. That distinction is most of the point. Same data, same server room, but on a footprint the institution could back up, migrate, or restructure on its own schedule.</p>
-
-      <p>The other decision I would make again on day one was saving the front end and the API as templates in source control. A new front end or a new API starts as a fork instead of a blank project. The time savings are real but secondary. What matters is that the tenth thing built on the platform has the same wiring, the same structure, and the same conventions as the first, whether or not I am the one building it. Platforms decay when every addition is a slightly different reading of the pattern, and making the pattern forkable is the cheapest defense against that I know.</p>
-
-      <p>Two goals drove the whole effort. The first was tools that belong to the institution: independent of any one vendor's platform, able to survive a migration, changeable on our schedule. The second was laying groundwork for hyperautomation, and the first is a prerequisite for the second. Automating across systems is difficult when the automation logic is a tenant inside one of them. Once tools sit on infrastructure the institution controls, with its own APIs and its own data layer, automation becomes a matter of composing things you already own.</p>
-
-      <p>This was never a rewrite-everything project and it should not have been. Those older tools work, and people depend on them. The toolbox started with what hurt most and grew from there. What changed immediately was not how much had moved. It was that there was finally somewhere else for the next tool to go.</p>
+<p class="drop-cap">You can modernize a legacy system without rewriting it. Build the next tool outside the old platform, on APIs and a database you own, and let the old one keep running. Then move things over in the order they hurt.</p>
+<p>That is how I did it on top of a student information system that had been in place for decades. This is what I built, the decisions that mattered, and the order I would do it in again.</p>
+<h2 class="post-subhead">How a legacy system gets this way</h2>
+<p>A lot of institutions run on a student information system that predates most of the people using it. Everything built since had been built the way you built things at the time: inside the vendor platform, with custom tables added next to the vendor&#39;s own, on servers in a room down the hall. Years of one-off tools and reports that departments used daily, and that worked.</p>
+<p>That is not a story about anyone making bad calls. There was no in-house web practice to build against, no cloud to move to, and no reason to think the vendor platform was a risky place to put things.</p>
+<p>What changed was the horizon. A cloud migration was coming. Custom tables in a vendor&#39;s database do not travel well, and the closer the migration got, the more expensive they would be to unwind. That work would happen either under a go-live deadline or ahead of one.</p>
+<h2 class="post-subhead">What I built instead of a rewrite</h2>
+<p>A toolbox. Blazor front end, ASP.NET web APIs behind it, SQL Server underneath, and access driven by the directory groups the institution already had.</p>
+<p>All of it ran on prem, because that is where the institution was. All of it was built so that on prem was a place to deploy to, not an assumption baked into the code.</p>
+<h2 class="post-subhead">Six decisions that make the move easier later</h2>
+<ol style="margin:0;padding-left:24px"><li><strong>The front end only talks to APIs.</strong> It never reaches into a database directly.</li><li><strong>Settings live in configuration, not in code.</strong> The app that runs on a server down the hall can run somewhere else without being rewritten. Nobody has to make the cloud decision and the rebuild decision at the same time.</li><li><strong>Internal tools and vendor integrations get separate APIs.</strong> One API with filtering would have saved setup time and cost more later, because every new endpoint would have to remember which side it belonged on. Two APIs make the boundary structural.</li><li><strong>Access comes from the directory.</strong> Giving someone a department&#39;s tools is a group change, not a ticket to my team, and access ends when their account does. Homegrown permission systems usually get the granting right and the revoking wrong.</li><li><strong>Our data sits in our own database.</strong> Same server room, but something the institution can back up, move or restructure on its own schedule. That distinction is most of the point.</li><li><strong>The front end and the API are saved as templates.</strong> A new tool starts as a fork, not a blank project, so the tenth one has the same structure as the first, whether or not I am the one building it.</li></ol>
+<p>None of that is exotic. It is ordinary practice anywhere that has been doing web development for a while. That is why it works.</p>
+<h2 class="post-subhead">Do you have to replace the old system?</h2>
+<p>No, and I would not start there. Those older tools work, and people depend on them. This was never a rewrite-everything project.</p>
+<p>The toolbox started with what hurt most and grew from there. What changed right away was not how much had moved. It was that there was finally somewhere else for the next tool to go.</p>
+<h2 class="post-subhead">How to start modernizing a legacy system</h2>
+<ol style="margin:0;padding-left:24px"><li>List the custom tools and tables that live inside the vendor&#39;s platform, and who uses each one.</li><li>Mark the ones that will not survive the next upgrade or migration.</li><li>Pick the one that hurts most and is small enough to finish.</li><li>Build it outside the platform, on your own API and your own database.</li><li>Save what you built as a template before you start the second one.</li><li>From then on, nothing new goes inside the old system.</li></ol>
+<p>Step six costs nothing, and it is the one that changes the direction.</p>
+<h2 class="post-subhead">Why this comes before automation</h2>
+<p>I had two goals. The first was tools that belong to the institution: independent of any one vendor, able to survive a migration, changeable on our schedule. The second was laying the groundwork for <a href="https://taylortreece.dev/blogs/hyper-automation-for-all">hyperautomation</a>.</p>
+<p>The first is a prerequisite for the second. Automating across systems is hard when the automation is a tenant inside one of them. Once your tools sit on your own APIs and your own data, automation becomes a matter of composing things you already own. The same goes for agents, which is where <a href="https://taylortreece.dev/blogs/mcp-on-prem-and-cloud">an MCP server in front of on-prem systems</a> comes in.</p>
+<h2 class="post-subhead">More from Field Notes</h2>
+<ul style="margin:0;padding-left:24px"><li><a href="what-is-personal-agent-protocol-a-contact-center-view">What Is Personal Agent Protocol? A Contact Center View</a></li><li><a href="mcp-portfolio-server">How to Build an MCP Server on Cloudflare Workers</a></li><li><a href="mcp-on-prem-and-cloud">On-Prem MCP Server: How to Connect Agents Safely</a></li></ul>
     </div>
     </div>
   </section>
@@ -98,7 +97,7 @@
   </section>
 
   <!-- BACK TO HOME -->
-  <section class="sheet no-via" style="padding-top:0; padding-bottom:56px; text-align:center;">
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px; text-align:center;">
     <a href="../index.html#overview" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
       <span aria-hidden="true">←</span> Back to Overview
     </a>
