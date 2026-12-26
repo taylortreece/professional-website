@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is Personal Agent Protocol? A Contact Center View</title>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta name="description" content="Personal Agent Protocol (Poppy) lets AI agents sign in and act for a customer. What it does, why it leaves out phone calls, and what to build first.">
+<link rel="canonical" href="https://taylortreece.dev/blogs/what-is-personal-agent-protocol-a-contact-center-view">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taylor Treece">
+<meta property="og:title" content="What Is Personal Agent Protocol? A Contact Center View">
+<meta property="og:description" content="Personal Agent Protocol (Poppy) lets AI agents sign in and act for a customer. What it does, why it leaves out phone calls, and what to build first.">
+<meta property="og:url" content="https://taylortreece.dev/blogs/what-is-personal-agent-protocol-a-contact-center-view">
+<meta property="og:image" content="https://taylortreece.dev/images/blog-images/photo-what-is-personal-agent-protocol-a-contact-center-view-2796781b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-25">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What Is Personal Agent Protocol? A Contact Center View","description":"Personal Agent Protocol (Poppy) lets AI agents sign in and act for a customer. What it does, why it leaves out phone calls, and what to build first.","image":["https://taylortreece.dev/images/blog-images/photo-what-is-personal-agent-protocol-a-contact-center-view-2796781b.jpg"],"datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/about"},"publisher":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/"},"mainEntityOfPage":"https://taylortreece.dev/blogs/what-is-personal-agent-protocol-a-contact-center-view"}</script>
+<meta name="article" content="aae84ffcb26 3">
+</head>
+<body>
+
+<div class="gridpaper" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a href="/#overview" class="mark" aria-label="Taylor Treece, home">
+    <img src="../images/logo.png" alt="Taylor Treece" class="mark-logo">
+  </a>
+  <nav class="sheet-nav" id="primary-nav" aria-label="Primary">
+    <a href="../index.html#overview">Overview</a>
+    <a href="../index.html#notes">About</a>
+    <a href="../index.html#log">Log</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#legend">Legend</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="." style="color:var(--paper)">Blog</a>
+  </nav>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ENTRY -->
+  <section class="sheet sheet-overview no-via">
+    <p class="eyebrow">FIELD NOTES</p>
+    <div class="sheet-prose">
+    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">What Is Personal Agent Protocol? A Contact Center View</h1>
+    <p class="role-line">Field Notes | By <a href="https://taylortreece.dev/about">Taylor Treece</a> · <time datetime="2026-12-25">Dec 25, 2026</time></p><figure class="post-hero" data-photo><img src="/images/blog-images/photo-what-is-personal-agent-protocol-a-contact-center-view-2796781b.webp" width="1200" height="800" alt="A hand holding out a set of car keys"></figure>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+  <section class="sheet no-via">
+    <div class="sheet-prose">
+    <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
+<p>Personal Agent Protocol, or Poppy, is <a href="https://personalagentprotocol.org/docs/introduction" target="_blank" rel="noopener noreferrer">an open standard</a> that lets a customer&#39;s AI agent deal with a company on their behalf. A company publishes a file saying how agents can deal with it. A customer&#39;s agent reads the file, says who it is, and signs in with only the access the customer and the company agreed to.</p>
+<p>If you run a contact center, there are two things to know. I think the shape is right. And version 1.0 does not cover the place where those agents are already bothering you, which is the phone.</p>
+<h2 class="post-subhead">How does Personal Agent Protocol work?</h2>
+<p>It is mostly plumbing you already know: OAuth, OpenAPI and MCP where they fit, and something new only where no standard covered the need.</p>
+<ul style="margin:0;padding-left:24px"><li><strong>Discovery.</strong> The company publishes a <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">poppy.json file at a fixed address on its domain</a>. It lists the ways in: website, APIs or the company&#39;s own agent.</li><li><strong>Identity.</strong> The agent always identifies itself. Until the customer signs in, the company sees only an ID with no personal information in it.</li><li><strong>Access.</strong> The customer signs in on the company&#39;s own page. The agent gets limited access that can be taken away later, not the password.</li></ul>
+<p>That last one is the real change. It is also the same question I keep running into when <a href="https://taylortreece.dev/blogs/mcp-on-prem-and-cloud">wiring agents into on-prem and cloud APIs</a>: can this thing prove who it is acting for?</p>
+<h2 class="post-subhead">Who is behind it?</h2>
+<p>Sierra, which sells customer service agents, and Meta, which has a personal agent of its own. So both have a stake in it. <a href="https://sierra.ai/blog/releasing-poppy" target="_blank" rel="noopener noreferrer">Version 1.0 came out on November 13, 2026</a>. Genesys and NiCE were among the first design partners, Shopify has switched it on for every merchant, and Meta&#39;s agent looks for it on each site it visits.</p>
+<h2 class="post-subhead">Does Personal Agent Protocol cover phone calls?</h2>
+<p>No. The <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">1.0 spec</a> covers APIs, web browsing and conversations with the company&#39;s own agent. A call to your main number is not on the list. When the spec mentions a phone, it is the device the customer signs in on. The <a href="https://personalagentprotocol.org/docs/1.1/spec" target="_blank" rel="noopener noreferrer">draft of 1.1</a> does not mention voice calls either, as of late December 2026.</p>
+<p>That matters, because the calls are here. Three in four of the 708 Korean call center workers in a union survey in mid-December had taken a call from somebody&#39;s AI assistant in the previous two weeks. Among those who could compare, <a href="https://en.sedaily.com/society/2026/12/23/six-in-10-call-center-agents-say-ai-assistant-calls-take" target="_blank" rel="noopener noreferrer">64% said those calls ran longer</a>. The top reasons were the same question coming back in slightly different words, and working out who the caller was and whether it had any right to act for the customer. The union wants these calls blocked by default, so hold the percentages loosely. The two reasons are the useful part.</p>
+<p>There is a second gap. When a customer says yes to exact terms, the company still relies on the agent&#39;s word for it. A signed approval from the customer is <a href="https://personalagentprotocol.org/docs/roadmap" target="_blank" rel="noopener noreferrer">first on the roadmap</a>, not something you can lean on today.</p>
+<h2 class="post-subhead">Why your identity questions stopped working</h2>
+<p>Postcode, date of birth, last four digits. Those questions were never strong, but they rested on an assumption: whoever knows the answers is probably the customer. An assistant was handed the answers on purpose. It passes, and all you have learned is that somebody typed their details into an app.</p>
+<p>Plenty of companies are about to make it worse. In Metrigy&#39;s research, <a href="https://cxtoday.com/personal-ai-agents-are-testing-cx-security-readiness" target="_blank" rel="noopener noreferrer">36.9% accept or will accept a customer&#39;s username and password from an agent, and 29% take the agent&#39;s word that it is authorized</a>, according to CX Today. A password proves possession. It says nothing about permission, and it gives you no way to allow one thing and refuse another.</p>
+<h2 class="post-subhead">Should you block AI agents that call?</h2>
+<p>The reflex is to buy detection, something that hears a synthetic voice and raises a flag. I think that is the wrong first purchase. Knowing the caller is a bot tells you nothing about what it is allowed to do.</p>
+<p>Detection is a security tool, and there it earns its cost. The security company Pindrop <a href="https://tech.yahoo.com/ai/chatgpt/articles/asked-ai-bot-phone-calls-004041727.html" target="_blank" rel="noopener noreferrer">tracked one bot that called 60 financial institutions more than 350 times</a>. You want to know about that one. It can help with routing too, but only if there is somewhere useful to send the call.</p>
+<p>Agents will keep calling wherever calling is the only thing that works. The fix is to make something else work better.</p>
+<h2 class="post-subhead">What I would build first</h2>
+<ol style="margin:0;padding-left:24px"><li><strong>Sort requests by what they need, not by who is asking.</strong> Opening hours, stock and return policy: answer anyone. Reading an account: the customer signs in. Changing something: the customer says yes through a channel you control.</li><li><strong>Make honesty cheap.</strong> If &quot;I&#39;m an AI assistant calling for a customer&quot; gets hung up on, the next version will leave that sentence out. Ask, thank it, and move to the rules above.</li><li><strong>Give the phone an exit.</strong> When an agent wants more than public information, it gets one sentence and one destination: the page where its customer can sign in and approve. If the question comes back a third time, the call ends.</li><li><strong>Let people end the call.</strong> In the Korean survey only 46.4% of public sector workers said they were guaranteed that right, against 79.6% in the private sector. A policy the person on shift cannot act on is not a policy.</li></ol>
+<p>None of this is really about AI. The same three levels work for a daughter calling about her father&#39;s bill. Contact centers have always had delegated callers. They mostly handled them with judgment and a sympathetic voice, and that does not scale to software that never gets tired of asking.</p>
+<h2 class="post-subhead">Try this on Monday</h2>
+<p>List your ten most common call reasons. Next to each, write one of three things: anyone, signed in, or customer says yes. If you get stuck on one, your front line is already making that decision live, probably differently on every shift. That list is also most of what you would need to decide before you publish a poppy.json, and deciding it is <a href="https://taylortreece.dev/blogs/complexity-and-cx">the design work</a>.</p>
+<h2 class="post-subhead">More from Field Notes</h2>
+<ul style="margin:0;padding-left:24px"><li><a href="mcp-portfolio-server">Adding an MCP Server to Your Portfolio Site</a></li><li><a href="mcp-on-prem-and-cloud">Wiring Agents Into On-Prem and Cloud APIs</a></li><li><a href="hyper-automation-for-all">What Hyper Automation Looks Like for Everyone</a></li></ul>
+    </div>
+    </div>
+  </section>
+
+  <!-- NAV BETWEEN ENTRIES -->
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px;">
+    <a href="/blogs/" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to Field Notes
+    </a>
+  </section>
+
+  <!-- BACK TO HOME -->
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px; text-align:center;">
+    <a href="../index.html#overview" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to Overview
+    </a>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year"></span> Taylor Treece</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
