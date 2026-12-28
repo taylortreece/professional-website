@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:02:48.402Z",
+  "generatedAt": "2026-12-28T14:44:05.797Z",
   "person": {
     "name": "Taylor Treece",
     "title": "Solutions Architect at ConnexAI",
@@ -100,7 +100,7 @@
     },
     {
       "id": "mcp-portfolio-server",
-      "name": "Portfolio MCP server",
+      "name": "Portfolio MCP server and Personal Agent Protocol (Poppy) support",
       "org": "taylortreece.dev",
       "detail": "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless. Personal agents find it through the site's poppy.json (Personal Agent Protocol, also called Poppy)."
     },
@@ -126,6 +126,7 @@
       "Conversational AI",
       "Generative AI",
       "MCP",
+      "Personal Agent Protocol (Poppy)",
       "RAG",
       "Guardrails",
       "Human handoff"
