@@ -74,25 +74,18 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    id: "mcp-portfolio-server",
-    name: "Portfolio MCP server",
-    org: "taylortreece.dev",
+    id: "ccaas-deployments",
+    name: "Twelve contact center environments on Twilio Flex",
+    org: "Waterfield Technologies",
     detail:
-      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless.",
+      "Twelve custom contact center environments designed, built, and demoed across Studio flows, TaskRouter configuration, and custom Flex plugins. More than 80% led to follow-on work.",
   },
   {
-    id: "streetcat-dev",
-    name: "streetcat.dev",
-    org: "Street Cat Digital Solutions",
+    id: "client-rescue",
+    name: "Client rescue",
+    org: "Waterfield Technologies",
     detail:
-      "Design and build of a web studio's site: static pages on Cloudflare Pages, an interactive plan builder, working contact forms, and search and share groundwork.",
-  },
-  {
-    id: "internal-toolbox",
-    name: "Internal tools platform",
-    org: "William Carey University",
-    detail:
-      "A Blazor front end sitting in front of two separate ASP.NET Web APIs, backed by SQL Server, with authorization driven by existing directory group membership. Built on prem because that is where the institution was, but structured so on prem was a deployment target rather than an assumption baked into the code: the front end talks to APIs over HTTP rather than reaching into a database directly, environment specifics live in configuration, and data access goes through the API layer. The two-API split separates internal tooling from vendor integrations, making the trust boundary structural rather than a convention a developer has to remember. Front end and API were saved as templates in source control so new tools start as a fork and inherit the same wiring and conventions.",
+      "A contact center engagement was close to being lost. Taylor redid the discovery, found where the scope had drifted from what the client needed, and rebuilt the solution around that. It grew into two more phases.",
   },
   {
     id: "transcript-automation",
@@ -102,34 +95,41 @@ const PROJECTS = [
       "Transfer students arrive with transcripts from other institutions, each with its own formatting, terminology, and credit conventions. Applying machine learning and generative AI to the translation step cut processing effort by roughly 98%. Deliberately scoped: the system does not decide whether a course transfers. That judgment stayed with the people whose job it is.",
   },
   {
-    id: "ccaas-deployments",
-    name: "CCaaS environments on Twilio Flex",
-    org: "Waterfield Technologies",
+    id: "mcp-portfolio-server",
+    name: "Portfolio MCP server",
+    org: "taylortreece.dev",
     detail:
-      "Twelve custom contact center environments designed, built, and demoed across Studio flows, TaskRouter configuration, and custom Flex plugins. More than 80% converted to follow-on phases. Included one rescued engagement: a fast round of re-discovery found where scope had drifted from what the client needed, and the redesign kept the contract alive for two more phases.",
+      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless.",
+  },
+  {
+    id: "internal-toolbox",
+    name: "Internal tools platform",
+    org: "William Carey University",
+    detail:
+      "A Blazor front end sitting in front of two separate ASP.NET Web APIs, backed by SQL Server, with authorization driven by existing directory group membership. Built on prem because that is where the institution was, but structured so on prem was a deployment target rather than an assumption baked into the code: the front end talks to APIs over HTTP rather than reaching into a database directly, environment specifics live in configuration, and data access goes through the API layer. The two-API split separates internal tooling from vendor integrations, making the trust boundary structural rather than a convention a developer has to remember. Front end and API were saved as templates in source control so new tools start as a fork and inherit the same wiring and conventions.",
   },
 ];
 
 const SKILLS = {
-  "Software Engineering": [
-    "C#", "ASP.NET", "ASP.NET Core", "Blazor", "Python", "SQL Server",
-    "REST APIs", "JavaScript", "React", "Node.js",
+  "Discovery & Demos": [
+    "Technical discovery", "Solution design", "Demo and proof of concept builds",
+    "Scoping", "SOWs", "Pricing models", "Executive presentations",
   ],
-  "Architecture & Integrations": [
-    "Enterprise architecture", "Solutions architecture", "API architecture",
-    "Cloud architecture", "ERP/CRM/SIS integrations", "Salesforce",
-  ],
-  "AI & Automation": [
-    "Generative AI", "Agentic and multi-agent systems", "MCP",
-    "Conversational AI", "Intent recognition", "Intelligent routing",
+  "AI Agents": [
+    "Agentic AI", "Conversational AI", "Generative AI", "MCP", "RAG",
+    "Guardrails", "Human handoff",
   ],
   "CX & Contact Center": [
-    "CCaaS architecture", "Contact center design", "Workflow orchestration",
-    "Twilio Flex", "Demo environment design",
+    "CCaaS architecture", "Contact center design", "Intelligent routing",
+    "Workflow orchestration", "Twilio Flex",
   ],
-  "Consulting & Pre-Sales": [
-    "Technical discovery", "SOW development", "Estimation",
-    "Proposal and RFP development", "Solution design", "Stakeholder workshops",
+  "Integrations & Engineering": [
+    "REST APIs", "CRM and back-office integrations", "Salesforce", "Python",
+    "JavaScript", "React", "Node.js", "C#", "ASP.NET", "SQL Server",
+  ],
+  "Leadership": [
+    "Team leadership", "Mentorship", "Executive communication",
+    "Vendor management", "Training and enablement",
   ],
 };
 
@@ -229,7 +229,7 @@ function main() {
       site: "https://taylortreece.dev",
       linkedin: "https://www.linkedin.com/in/taylor-treece-dev/",
       summary:
-        "Solutions architect working across conversational AI, contact center architecture, systems integration, and AI-driven automation. Currently a Solutions Architect at ConnexAI. Previously Director of Applications and Integrations at William Carey University, leading a cloud SIS migration and eight vendor integrations, and before that a solutions developer and pre-sales engineer building and selling cloud contact center solutions on Twilio Flex.",
+        "Pre-sales solutions architect who leads the discovery and demos that move enterprise contact centers onto agentic AI. Translates CCaaS, CRM, and telephony requirements into working architectures, and shows buyers how AI agents will handle real customer interactions, including guardrails and human handoff. Works with MCP, RAG, and enterprise APIs. Currently a Solutions Architect at ConnexAI. Started in pre-sales at Waterfield Technologies, building and demoing twelve contact center environments with more than 80% leading to follow-on work, then became the customer as Director of Applications and Integrations at William Carey University: a cloud migration, eight vendor integrations, and a four-person team.",
     },
     experience: EXPERIENCE,
     projects: PROJECTS,
