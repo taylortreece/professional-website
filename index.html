@@ -93,7 +93,7 @@
         <div class="tb-row"><span class="tb-label">Name</span><span class="tb-value">Taylor Treece</span></div>
         <div class="tb-row"><span class="tb-label">Role</span><span class="tb-value">Solutions Architect, ConnexAI</span></div>
         <div class="tb-row"><span class="tb-label">Location</span><span class="tb-value">MS, USA</span></div>
-        <div class="tb-row"><span class="tb-label">MCP</span><span class="tb-value"><a href="#mcp" style="color:var(--signal); text-decoration:none;">agent-readable →</a></span></div>
+        <div class="tb-row"><span class="tb-label">Agents</span><span class="tb-value"><a href="#mcp" style="color:var(--signal); text-decoration:none;">Poppy, MCP →</a></span></div>
          <div class="tb-row"><span class="tb-label">Contact</span><span class="tb-value"><a href="#contact" style="color:var(--signal); text-decoration:none;">contact →</a></span></div>
         <div class="tb-row"><span class="tb-label">Sites</span><span class="tb-value"><a href="https://www.linkedin.com/in/taylor-treece-dev/" style="color:var(--signal); text-decoration:none;">LinkedIn</a>, <a href="https://github.com/taylortreece" style="color:var(--signal); text-decoration:none;">Github →</a></span></div>
       </div>
@@ -266,11 +266,11 @@
       <div class="log-row" role="row">
         <span class="log-date" role="cell">2026</span>
         <span class="log-role" role="cell">
-          <strong>Portfolio MCP server</strong>
+          <strong>A site agents can use</strong>
           taylortreece.dev
         </span>
         <span class="log-desc" role="cell">
-          <p style="margin:0; color:var(--paper); opacity:0.9; font-size:15px;">A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about my work. It reads its answers from this site, so the site stays the source of truth. <a href="blogs/mcp-portfolio-server" style="color:var(--accent);">Build log →</a></p>
+          <p style="margin:0; color:var(--paper); opacity:0.9; font-size:15px;">This site supports Personal Agent Protocol (Poppy), the open standard for how personal agents work with companies. An agent finds out what it can ask here, then gets its answers from an MCP server I built on Cloudflare Workers. <a href="#mcp" style="color:var(--accent);">Send your agent →</a> <a href="blogs/mcp-portfolio-server" style="color:var(--accent);">Build log →</a></p>
         </span>
       </div>
 
@@ -304,7 +304,7 @@
         <span class="legend-symbol" aria-hidden="true">▲</span>
         <div>
           <h3>AI Agents</h3>
-          <p>Agentic and conversational AI, generative AI, MCP, RAG, guardrails, human handoff</p>
+          <p>Agentic and conversational AI, generative AI, MCP, Personal Agent Protocol (Poppy), RAG, guardrails, human handoff</p>
         </div>
       </div>
       <div class="legend-item">
@@ -350,13 +350,19 @@
     </p>
 
     <div id="mcp" class="mcp-callout">
-      <p class="mcp-label">Or ask an agent</p>
-      <p class="mcp-body">This site runs an MCP server. Point Claude, Cursor, or any MCP client at the endpoint below and ask about my work, my writing, or a specific project. It answers out of my own posts and history.</p>
+      <p class="mcp-label">Or send your agent</p>
+      <p class="mcp-body">This site speaks <a href="https://personalagentprotocol.org" style="color:var(--accent);">Personal Agent Protocol</a>, or Poppy. A personal agent that supports it can start from <strong>taylortreece.dev</strong> and find out what it can ask, with no sign-in. It reads <a href="/.well-known/poppy.json" style="color:var(--accent);">poppy.json</a>.</p>
 
+      <p class="mcp-label" style="margin-top:24px;">Connect Claude, Cursor, or another MCP client</p>
+      <p class="mcp-body">Add this address as a connector:</p>
       <div class="code-block"><pre><code>https://info.taylor-treece.workers.dev/mcp</code></pre></div>
+      <p class="mcp-body" style="margin-top:14px;">Or in Claude Code:</p>
+      <div class="code-block"><pre><code>claude mcp add --transport http taylor-treece https://info.taylor-treece.workers.dev/mcp</code></pre></div>
+      <p class="mcp-body" style="margin-top:14px;">Then ask: "What has Taylor built for contact centers?"</p>
 
-      <p class="mcp-body" style="margin-top:14px;">
-        <a href="blogs/mcp-portfolio-server" style="color:var(--accent);">How it was built, and what broke along the way →</a>
+      <p class="mcp-body" style="margin:20px 0 0;">
+        <a href="blogs/mcp-portfolio-server" style="color:var(--accent);">How the server was built →</a><br>
+        <a href="blogs/what-is-personal-agent-protocol-a-contact-center-view" style="color:var(--accent);">What Poppy means for contact centers →</a>
       </p>
     </div>
     </div>

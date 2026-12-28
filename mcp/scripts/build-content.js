@@ -96,10 +96,10 @@ const PROJECTS = [
   },
   {
     id: "mcp-portfolio-server",
-    name: "Portfolio MCP server",
+    name: "Portfolio MCP server and Personal Agent Protocol (Poppy) support",
     org: "taylortreece.dev",
     detail:
-      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless.",
+      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless. Personal agents find it through the site's poppy.json (Personal Agent Protocol, also called Poppy).",
   },
   {
     id: "internal-toolbox",
@@ -116,7 +116,7 @@ const SKILLS = {
     "Scoping", "SOWs", "Pricing models", "Executive presentations",
   ],
   "AI Agents": [
-    "Agentic AI", "Conversational AI", "Generative AI", "MCP", "RAG",
+    "Agentic AI", "Conversational AI", "Generative AI", "MCP", "Personal Agent Protocol (Poppy)", "RAG",
     "Guardrails", "Human handoff",
   ],
   "CX & Contact Center": [
