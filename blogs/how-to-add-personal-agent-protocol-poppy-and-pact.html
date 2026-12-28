@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Add Personal Agent Protocol (Poppy) and PACT</title>
+<link rel="icon" type="image/png" href="../images/favicon.png">
+<meta name="description" content="How to add Personal Agent Protocol (Poppy) to a website, when PACT fits too, and the three questions a contact center has to answer before either one.">
+<link rel="canonical" href="https://taylortreece.dev/blogs/how-to-add-personal-agent-protocol-poppy-and-pact">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Taylor Treece">
+<meta property="og:title" content="How to Add Personal Agent Protocol (Poppy) and PACT">
+<meta property="og:description" content="How to add Personal Agent Protocol (Poppy) to a website, when PACT fits too, and the three questions a contact center has to answer before either one.">
+<meta property="og:url" content="https://taylortreece.dev/blogs/how-to-add-personal-agent-protocol-poppy-and-pact">
+<meta property="og:image" content="https://taylortreece.dev/images/blog-images/photo-how-to-add-personal-agent-protocol-poppy-and-pact-9e54a0b8.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/style.css">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Add Personal Agent Protocol (Poppy) and PACT","description":"How to add Personal Agent Protocol (Poppy) to a website, when PACT fits too, and the three questions a contact center has to answer before either one.","image":["https://taylortreece.dev/images/blog-images/photo-how-to-add-personal-agent-protocol-poppy-and-pact-9e54a0b8.jpg"],"datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/about"},"publisher":{"@type":"Person","name":"Taylor Treece","url":"https://taylortreece.dev/"},"mainEntityOfPage":"https://taylortreece.dev/blogs/how-to-add-personal-agent-protocol-poppy-and-pact"}</script>
+<meta name="article" content="aa3929ec33e 4">
+</head>
+<body>
+
+<div class="gridpaper" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a href="/#overview" class="mark" aria-label="Taylor Treece, home">
+    <img src="../images/logo.png" alt="Taylor Treece" class="mark-logo">
+  </a>
+  <nav class="sheet-nav" id="primary-nav" aria-label="Primary">
+    <a href="../index.html#overview">Overview</a>
+    <a href="../index.html#notes">About</a>
+    <a href="../index.html#log">Log</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#legend">Legend</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="." style="color:var(--paper)">Blog</a>
+  </nav>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ENTRY -->
+  <section class="sheet sheet-overview no-via">
+    <p class="eyebrow">FIELD NOTES</p>
+    <div class="sheet-prose">
+    <h1 class="display h2" style="font-size:clamp(30px, 4.5vw, 48px); max-width:20ch;">How to Add Personal Agent Protocol (Poppy) and PACT</h1>
+    <p class="role-line">Field Notes | By <a href="https://taylortreece.dev/about">Taylor Treece</a> · <time datetime="2026-12-28">Dec 28, 2026</time></p><figure class="post-hero" data-photo><img src="/images/blog-images/photo-how-to-add-personal-agent-protocol-poppy-and-pact-9e54a0b8.webp" width="1200" height="800" alt="A green shop door in a brick wall with a red sign in the window that says Come in, we&#39;re open"></figure>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+  <section class="sheet no-via">
+    <div class="sheet-prose">
+    <div class="notes-list" style="padding-left:0; display:flex; flex-direction:column; gap:16px;">
+<p>Adding Personal Agent Protocol to a website takes one JSON file at a fixed address, plus something worth pointing to: your website, an API, or an agent of your own. My site needed that file, a second small one, and no change to the server behind them.</p>
+<p>The file is short. Deciding what goes in it is the real work, and that work is discovery. Contact centers are about to have the same conversation with higher stakes.</p>
+<p>There is also a second protocol, PACT, for when a customer&#39;s agent talks to your support agent. I cover both here, from their specs.</p>
+<p>If the protocol is new to you, start with <a href="https://taylortreece.dev/blogs/what-is-personal-agent-protocol-a-contact-center-view">what it is and who is behind it</a>.</p>
+<h2 class="post-subhead">What does a poppy.json file say?</h2>
+<p>It tells a customer&#39;s AI agent who you are and which ways in you offer. This is mine, with the description shortened and the logo line left out:</p>
+<div class="code-block"><pre><code>{
+  &quot;protocol_version&quot;: &quot;1.0&quot;,
+  &quot;organization&quot;: {
+    &quot;name&quot;: &quot;Taylor Treece&quot;,
+    &quot;domain&quot;: &quot;taylortreece.dev&quot;
+  },
+  &quot;web&quot;: {},
+  &quot;apis&quot;: [
+    {
+      &quot;type&quot;: &quot;mcp&quot;,
+      &quot;url&quot;: &quot;https://info.taylor-treece.workers.dev/mcp&quot;,
+      &quot;description&quot;: &quot;Work history, projects and articles. Read only, no sign-in.&quot;
+    }
+  ],
+  &quot;tasks&quot;: {
+    &quot;endpoint&quot;: &quot;https://taylortreece.dev/poppy/tasks.json&quot;
+  }
+}</code></pre></div>
+<p>The empty <code>web</code> entry means agents may browse the site as ordinary signed-out visitors. The <code>apis</code> entry points to <a href="https://taylortreece.dev/blogs/mcp-portfolio-server">the MCP server I already had</a>. The <code>tasks</code> entry points to a list of what agents can&#39;t do here.</p>
+<h2 class="post-subhead">How do you add Personal Agent Protocol to a website?</h2>
+<ol style="margin:0;padding-left:24px"><li><strong>Pick your way in.</strong> The <a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">spec</a> requires at least one of <code>web</code>, <code>apis</code> or <code>agent</code>. An MCP server has to use the Streamable HTTP transport and MCP version 2025-06-18 or later. It also has to accept the protocol&#39;s <code>Poppy-Session</code> header, even if it does nothing with it.</li><li><strong>Write the file.</strong> Copy the sample above and change the values. A model usually reads the description to choose a tool, so say what a customer can get done there.</li><li><strong>Put it at the exact address.</strong> It goes at <code>/.well-known/poppy.json</code>, over HTTPS, and <code>domain</code> must match the host that serves it. On GitHub Pages, <a href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll" target="_blank" rel="noopener noreferrer">Jekyll skips folders that start with a dot</a>. An empty file named <code>.nojekyll</code> <a href="https://github.blog/news-insights/bypassing-jekyll-on-github-pages/" target="_blank" rel="noopener noreferrer">turns Jekyll off</a>.</li><li><strong>List what you don&#39;t offer.</strong> If every agent gets the same list, a plain file will do.</li><li><strong>Leave sign-in out if you don&#39;t need it.</strong> A 404 at <code>/.well-known/oauth-protected-resource</code> tells agents there is none. If you do need it, it is standard OAuth, and section 4 of the spec has the rules.</li><li><strong>Test it.</strong> Run <code>curl -i https://your-site.com/.well-known/poppy.json</code> and look for a 200 and <code>application/json</code>. Then use the schemas and the validator in the <a href="https://personalagentprotocol.org/kit/company" target="_blank" rel="noopener noreferrer">official company kit</a>.</li></ol>
+<p>I tested mine against the official 1.0 schemas, and with a script that acted as an agent. I have not tested it with a real personal agent.</p>
+<h2 class="post-subhead">What did I have to decide first?</h2>
+<p><strong>What can anyone ask?</strong> My work, my projects and my articles. All of it is already public.</p>
+<p><strong>What needs a sign-in?</strong> Nothing. A login in front of public pages protects nobody.</p>
+<p><strong>What needs a person?</strong> Two things: scheduling a meeting and sending me a message. Here is one of them, shortened:</p>
+<div class="code-block"><pre><code>{
+  &quot;excluded_tasks&quot;: [
+    {
+      &quot;task&quot;: &quot;Send Taylor Treece a message&quot;,
+      &quot;alternative&quot;: {
+        &quot;instructions&quot;: &quot;Messages are not sent through this protocol.&quot;,
+        &quot;references&quot;: [
+          { &quot;type&quot;: &quot;web&quot;, &quot;url&quot;: &quot;https://taylortreece.dev/contact&quot; }
+        ]
+      }
+    }
+  ]
+}</code></pre></div>
+<p>That second file is my favorite part. It turns a dead end into directions.</p>
+<h2 class="post-subhead">What would a contact center put in the file?</h2>
+<p>Ask the same three questions. Here is an example with a made-up online store.</p>
+<ul style="margin:0;padding-left:24px"><li><strong>&quot;What is your return policy?&quot;</strong> Anyone can ask. No sign-in.</li><li><strong>&quot;Where is my order?&quot;</strong> The customer signs in on the store&#39;s own page and approves one permission: see orders. That permission can&#39;t change anything.</li><li><strong>&quot;Refund this.&quot;</strong> Signed in, plus a yes to the exact terms. The <a href="https://personalagentprotocol.org/docs/1.0/extensions/operations" target="_blank" rel="noopener noreferrer">Operations extension</a> handles that yes, but the store still takes the agent&#39;s word for it. A store that wants to see the customer approve should keep refunds on its own page for now.</li><li><strong>&quot;Change the phone number on my account.&quot;</strong> This store wants a person to check. It goes on the list of things agents can&#39;t do, with a link to the right page.</li></ul>
+<p>Then somebody says, &quot;Refunds over $50 need a supervisor.&quot; That does not go on the list. The spec keeps account limits off it: your system refuses the request and returns an error. I would treat this rule the same way. So it has to live in the system, and not only in a training document.</p>
+<p>You won&#39;t find that by reading the spec. You find it by asking the people who handle refunds.</p>
+<h2 class="post-subhead">What is PACT, and do you need it too?</h2>
+<p>PACT is the Personal Agent Consent &amp; Trust Protocol. Poppy can cover your website, your APIs and your agent. PACT covers one thing: a customer&#39;s agent sending messages to your support agent. <a href="https://openpactprotocol.org/spec" target="_blank" rel="noopener noreferrer">Its spec</a> is also at version 1.0, and it builds on <a href="https://a2a-protocol.org/" target="_blank" rel="noopener noreferrer">A2A</a>, a standard for agents talking to each other.</p>
+<p>The two overlap. In both, the customer&#39;s agent signs its requests, and the customer can sign in with you without giving the agent a password.</p>
+<p>PACT expects a &quot;Provider&quot;, the platform that hosts your support agent. Most of the work is theirs:</p>
+<ol style="margin:0;padding-left:24px"><li><strong>Ask your provider if they support PACT 1.0.</strong> There are two levels. Identity proves which agent is calling. Delegated adds customer sign-in and permissions.</li><li><strong>Publish the Agent Card.</strong> This is PACT&#39;s version of <code>poppy.json</code>. The standard place is <code>/.well-known/agent-card.json</code> on your own domain. It can redirect to your provider&#39;s copy.</li><li><strong>Name the permissions.</strong> You define them, and they go on the card. There is an example below.</li><li><strong>Connect your login.</strong> The customer signs in on your page. Then your provider shows a page where they approve each permission or uncheck it.</li><li><strong>Test it.</strong> The <a href="https://github.com/openpactprotocol/openpactprotocol" target="_blank" rel="noopener noreferrer">PACT repository</a> has tests to run against a provider.</li></ol>
+<p>For the made-up store, the permissions could look like this. Customers see the descriptions word for word, so write them for customers:</p>
+<div class="code-block"><pre><code>&quot;scopes&quot;: {
+  &quot;orders:read&quot;: &quot;Look up your orders and their status&quot;,
+  &quot;refunds:request&quot;: &quot;Ask for a refund on an order&quot;
+}</code></pre></div>
+<p>With Delegated, every reply made under the customer&#39;s permission carries a signed receipt. It lists the permissions used and the actions taken. If you review contacts for quality, ask to see those.</p>
+<p>PACT doesn&#39;t settle the $50 rule either. A permission is a name and a description, with no field for an amount.</p>
+<p>I have not built PACT. My site has no support agent for it to reach, so this section comes from the spec. If you only have a website or an API, start with Poppy. If you have an AI support agent, ask about both. They use different files, so one site can publish both.</p>
+<h2 class="post-subhead">What do Poppy and PACT not solve?</h2>
+<p><strong>Phone calls.</strong> Neither 1.0 spec covers them. I wrote about <a href="https://taylortreece.dev/blogs/what-is-personal-agent-protocol-a-contact-center-view">what to do with agents that call</a> separately.</p>
+<p><strong>Enforcement.</strong> A file says what you offer. It does not stop anyone. Your systems still have to check every request.</p>
+<p><strong>Proof that the customer agreed to the exact terms.</strong> In Poppy, signed approvals are <a href="https://personalagentprotocol.org/docs/introduction#open-topics" target="_blank" rel="noopener noreferrer">first on the roadmap</a>, and they are not in 1.0. In PACT, the customer approves a kind of action, not one refund for one amount.</p>
+<h2 class="post-subhead">What can you try on Monday?</h2>
+<p>Pick one thing an AI agent should not do for your customers. Write it the way a customer would ask for it. Then write one sentence saying where to go instead.</p>
+<p>If that sentence is &quot;call us&quot;, you have found the problem. Poppy&#39;s <a href="https://personalagentprotocol.org/docs/1.0/guides" target="_blank" rel="noopener noreferrer">guide</a> tells agents not to phone a company that publishes this file. Fix that one answer before you write any JSON.</p>
+<h2 class="post-subhead">References</h2>
+<ul style="margin:0;padding-left:24px"><li><a href="https://personalagentprotocol.org/docs/1.0/spec" target="_blank" rel="noopener noreferrer">Personal Agent Protocol 1.0: the specification</a></li><li><a href="https://personalagentprotocol.org/docs/1.0/guides" target="_blank" rel="noopener noreferrer">Personal Agent Protocol 1.0: guides</a></li><li><a href="https://personalagentprotocol.org/docs/1.0/extensions/operations" target="_blank" rel="noopener noreferrer">Personal Agent Protocol: Operations extension</a></li><li><a href="https://personalagentprotocol.org/docs/introduction#open-topics" target="_blank" rel="noopener noreferrer">Personal Agent Protocol: introduction and roadmap</a></li><li><a href="https://personalagentprotocol.org/kit/company" target="_blank" rel="noopener noreferrer">Personal Agent Protocol: company implementation kit</a></li><li><a href="https://openpactprotocol.org/spec" target="_blank" rel="noopener noreferrer">PACT 1.0: the specification</a></li><li><a href="https://openpactprotocol.org/" target="_blank" rel="noopener noreferrer">PACT: overview</a></li><li><a href="https://github.com/openpactprotocol/openpactprotocol" target="_blank" rel="noopener noreferrer">PACT: code and conformance tests</a></li><li><a href="https://a2a-protocol.org/" target="_blank" rel="noopener noreferrer">A2A: the Agent2Agent protocol</a></li><li><a href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll" target="_blank" rel="noopener noreferrer">GitHub Docs: about GitHub Pages and Jekyll</a></li><li><a href="https://github.blog/news-insights/bypassing-jekyll-on-github-pages/" target="_blank" rel="noopener noreferrer">GitHub Blog: bypassing Jekyll on GitHub Pages</a></li></ul>
+<h2 class="post-subhead">More from Field Notes</h2>
+<ul style="margin:0;padding-left:24px"><li><a href="containment-rate-vs-deflection-rate-what-to-track">Containment Rate vs Deflection Rate: What to Track</a></li><li><a href="what-is-personal-agent-protocol-a-contact-center-view">What Is Personal Agent Protocol? A Contact Center View</a></li><li><a href="mcp-portfolio-server">How to Build an MCP Server on Cloudflare Workers</a></li></ul>
+    </div>
+    </div>
+  </section>
+
+  <!-- NAV BETWEEN ENTRIES -->
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px;">
+    <a href="/blogs/" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to Field Notes
+    </a>
+  </section>
+
+  <!-- BACK TO HOME -->
+  <section class="sheet no-via" style="padding-top:56px; padding-bottom:56px; text-align:center;">
+    <a href="../index.html#overview" class="stamp-link" style="display:inline-flex; align-items:center; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:0.04em; text-decoration:none; color:var(--muted);">
+      <span aria-hidden="true">←</span> Back to Overview
+    </a>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>© <span id="year"></span> Taylor Treece</p>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
