@@ -99,7 +99,7 @@ const PROJECTS = [
     name: "Portfolio MCP server",
     org: "taylortreece.dev",
     detail:
-      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless.",
+      "A stateless MCP server on Cloudflare Workers that lets Claude, Cursor, or any MCP client ask about Taylor's work. It fetches content.json from the site, which is generated from the site itself, so the site stays the source of truth and the Worker stays stateless. Personal agents find it through the site's poppy.json (Personal Agent Protocol, also called Poppy).",
   },
   {
     id: "internal-toolbox",

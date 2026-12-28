@@ -1,0 +1,19 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Taylor Treece",
+    "domain": "taylortreece.dev",
+    "logo_uri": "https://taylortreece.dev/images/portrait.png"
+  },
+  "web": {},
+  "apis": [
+    {
+      "type": "mcp",
+      "url": "https://info.taylor-treece.workers.dev/mcp",
+      "description": "Questions about Taylor Treece, a pre-sales solutions architect: work history and skills, the story behind specific projects, and articles on agentic AI and contact centers. Read only, no sign-in."
+    }
+  ],
+  "tasks": {
+    "endpoint": "https://taylortreece.dev/poppy/tasks.json"
+  }
+}

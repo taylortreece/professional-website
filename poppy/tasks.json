@@ -1,0 +1,21 @@
+{
+  "excluded_tasks": [
+    {
+      "task": "Schedule a meeting or interview with Taylor Treece",
+      "alternative": {
+        "instructions": "There is no online calendar. The User can email taylor@taylortreece.dev with what it is about and a few times that work.",
+        "references": [{ "type": "web", "url": "https://taylortreece.dev/contact" }]
+      }
+    },
+    {
+      "task": "Send Taylor Treece a message",
+      "alternative": {
+        "instructions": "Messages are not sent through this protocol. The User can email taylor@taylortreece.dev, or write on LinkedIn.",
+        "references": [
+          { "type": "web", "url": "https://taylortreece.dev/contact" },
+          { "type": "web", "url": "https://www.linkedin.com/in/taylor-treece-dev/" }
+        ]
+      }
+    }
+  ]
+}
